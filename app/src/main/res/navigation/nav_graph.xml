@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/ListOfListsFragment"
-        android:name="com.Monsoon.lists.fragments.ListOfListsFragment"
+        android:name="com.Monsoon.lists.fragments.ListOfListFragments.ListOfListsFragment"
         android:label="@string/lists"
         tools:layout="@layout/list_of_lists_fragment">
 
@@ -26,12 +26,14 @@
         <action
             android:id="@+id/action_load_book_series_list"
             app:destination="@id/book_series_list_fragment" />
+        <action
+            android:id="@+id/action_load_expense_main"
+            app:destination="@id/expense_main_fragment" />
 
     </fragment>
     <fragment
         android:id="@+id/basic_list_fragment"
-        android:name="com.Monsoon.lists.fragments.BasicListFragment"
-        android:label="@string/basic_list"
+        android:name="com.Monsoon.lists.fragments.BasicFragments.BasicListFragment"
         tools:layout="@layout/basic_list_fragment" >
 
         <action
@@ -40,8 +42,7 @@
     </fragment>
     <fragment
         android:id="@+id/todo_list_fragment"
-        android:name="com.Monsoon.lists.fragments.TodoListFragment"
-        android:label="@string/todo_list"
+        android:name="com.Monsoon.lists.fragments.CheckboxFragments.TodoListFragment"
         tools:layout="@layout/todo_list_fragment" >
 
         <action
@@ -50,8 +51,7 @@
     </fragment>
     <fragment
         android:id="@+id/numbered_list_fragment"
-        android:name="com.Monsoon.lists.fragments.NumberedListFragment"
-        android:label="@string/numbered_list"
+        android:name="com.Monsoon.lists.fragments.NumberedFragments.NumberedListFragment"
         tools:layout="@layout/numbered_list_fragment" >
 
 
@@ -61,8 +61,7 @@
     </fragment>
     <fragment
         android:id="@+id/book_list_fragment"
-        android:name="com.Monsoon.lists.fragments.BookListFragment"
-        android:label="@string/book_list"
+        android:name="com.Monsoon.lists.fragments.NumberedFragments.BookListFragment"
         tools:layout="@layout/fragment_book_list" >
 
         <action
@@ -71,8 +70,7 @@
     </fragment>
     <fragment
         android:id="@+id/book_series_list_fragment"
-        android:name="com.Monsoon.lists.fragments.BookSeriesListFragment"
-        android:label="@string/book_series_list"
+        android:name="com.Monsoon.lists.fragments.BookSeriesFragments.BookSeriesListFragment"
         tools:layout="@layout/fragment_book_series_list" >
 
         <action
@@ -88,8 +86,7 @@
     </fragment>
     <fragment
         android:id="@+id/book_series_fragment"
-        android:name="com.Monsoon.lists.fragments.BookSeriesFragment"
-        android:label="@string/book_series"
+        android:name="com.Monsoon.lists.fragments.BookSeriesFragments.BookSeriesFragment"
         tools:layout="@layout/fragment_book_series" >
 
         <action
@@ -98,8 +95,7 @@
     </fragment>
     <fragment
         android:id="@+id/series_release_tracker_fragment"
-        android:name="com.Monsoon.lists.fragments.SeriesReleaseTrackerFragment"
-        android:label="Series Release Tracker"
+        android:name="com.Monsoon.lists.fragments.BookSeriesFragments.SeriesReleaseTrackerFragment"
         tools:layout="@layout/fragment_series_release_tracker" >
 
         <action
@@ -107,5 +103,35 @@
             app:destination="@id/book_series_list_fragment" />
     </fragment>
 
+    <fragment
+        android:id="@+id/expense_main_fragment"
+        android:name="com.Monsoon.lists.fragments.ExpenseFragments.ExpenseMainFragment"
+        tools:layout="@layout/fragment_expense_main" >
+
+        <action
+            android:id="@+id/action_return_to_lists_of_lists"
+            app:destination="@id/ListOfListsFragment" />
+        <action
+            android:id="@+id/action_load_expense_list"
+            app:destination="@id/expense_list_fragment"/>
+    </fragment>
+    <fragment
+        android:id="@+id/expense_list_fragment"
+        android:name="com.Monsoon.lists.fragments.ExpenseFragments.ExpenseListFragment"
+        tools:layout="@layout/fragment_expense_list" >
+
+        <action
+            android:id="@+id/action_return_to_expense_main"
+            app:destination="@id/expense_main_fragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/action_load_budget_fragment"
+        android:name="com.Monsoon.lists.fragments.ExpenseFragments.BudgetFragment"
+        tools:layout="@layout/fragment_budget" >
+
+        <action
+            android:id="@+id/action_return_to_expense_main"
+            app:destination="@id/expense_main_fragment" />
+    </fragment>
 
 </navigation>

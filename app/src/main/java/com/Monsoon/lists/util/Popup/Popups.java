@@ -15,20 +15,18 @@ import android.widget.Toast;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.Monsoon.lists.Adapters.ListOfListsAdapter;
-import com.Monsoon.lists.Constants;
+import com.Monsoon.lists.Adapters.ListOfListAdapters.ListOfListsAdapter;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.ListItems.BaseListItem;
 import com.Monsoon.lists.ListItems.ListOfListsWrapper;
 import com.Monsoon.lists.Lists.ListOfLists;
 import com.Monsoon.lists.Lists.baseList;
 import com.Monsoon.lists.R;
-import com.Monsoon.lists.Settings;
 import com.Monsoon.lists.enums.ListType;
 import com.Monsoon.lists.listeners.onListItemClickedListener;
 import com.Monsoon.lists.util.Tags;
 
 import java.text.SimpleDateFormat;
-import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Locale;
@@ -74,7 +72,6 @@ public class Popups {
         // Initialize the NumberPicker from the custom layout
         RecyclerView listSelector = dialogView.findViewById(R.id.list_selector_list);
         listSelector.setLayoutManager(new GridLayoutManager(context, 2));
-
 
         // Build the AlertDialog
         AlertDialog.Builder builder = new AlertDialog.Builder(context);

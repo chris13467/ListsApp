@@ -1,17 +1,15 @@
 package com.Monsoon.lists.Lists;
 
 import android.util.Log;
-import android.widget.Toast;
 
-import com.Monsoon.lists.Constants;
+import com.Monsoon.lists.Lists.Expense.ExpenseList;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.ListItems.BaseListItem;
 import com.Monsoon.lists.ListItems.BookItem;
 import com.Monsoon.lists.ListItems.BookSeriesItem;
 import com.Monsoon.lists.ListItems.ListOfListsWrapper;
 import com.Monsoon.lists.Settings;
 
-import java.io.Serializable;
-import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -48,6 +46,9 @@ public class ListOfLists extends baseList {
                 break;
             case Constants.BOOK_SERIES:
                 newList = new BookSeriesList(name);
+                break;
+            case Constants.EXPENSE_LIST:
+                newList = new ExpenseList(name);
                 break;
             default:
                 newList = new BasicList(name);

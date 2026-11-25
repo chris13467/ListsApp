@@ -2,6 +2,7 @@ package com.Monsoon.lists;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 
 import com.Monsoon.lists.ListItems.BaseListItem;
@@ -9,7 +10,6 @@ import com.Monsoon.lists.ListItems.ListOfListsWrapper;
 import com.Monsoon.lists.Lists.BookSeriesList;
 import com.Monsoon.lists.Lists.ListOfLists;
 import com.Monsoon.lists.enums.MenuState;
-import com.Monsoon.lists.fragments.ListOfListsFragment;
 import com.Monsoon.lists.listeners.MainActivityCallback;
 import com.Monsoon.lists.listeners.OnMenuItemPressed;
 
@@ -20,8 +20,13 @@ import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.Monsoon.lists.databinding.ActivityMainBinding;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.util.Popup.Popups;
 
+import android.os.CombinedVibration;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.window.OnBackInvokedDispatcher;
@@ -32,6 +37,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.util.Objects;
 
 //TODO: make dimentions based on screen size
 //TODO: make Themes and implement them
@@ -70,7 +76,6 @@ private Popups popups;
 
 
         menuState = MenuState.LIST_OF_LISTS_NORMAL;
-
 
          binding = ActivityMainBinding.inflate(getLayoutInflater());
          setContentView(binding.getRoot());
@@ -119,7 +124,7 @@ private Popups popups;
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
                 menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
-                getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+                Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(false);
                 break;
             case LIST_OF_LISTS_ADD_LIST:
             case LIST_OF_LISTS_EDIT_LIST:
@@ -190,6 +195,8 @@ private Popups popups;
                 menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
                 menu.getItem(Constants.MENU_INFO).setVisible(true);
                 break;
+            case EXPENSE_LIST_ADD:
+            case EXPENSE_LIST_EDIT:
             case NUMBERED_LIST_ADD_ITEM:
             case NUMBERED_LIST_EDIT_ITEM:
             case BOOK_LIST_ADD:
@@ -304,6 +311,7 @@ private Popups popups;
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(true);
                 menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(true);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change list name");
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
                 menu.getItem(Constants.MENU_INFO).setVisible(true);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
@@ -326,7 +334,8 @@ private Popups popups;
                 menu.getItem(Constants.MENU_All_TAG_TO_FRONT).setVisible(false);
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
-                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(false);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(oneSelected);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change book series name");
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(oneSelected);
                 menu.getItem(Constants.MENU_INFO).setVisible(false);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
@@ -348,7 +357,8 @@ private Popups popups;
                 menu.getItem(Constants.MENU_All_TAG_TO_FRONT).setVisible(false);
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(true);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
-                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(false);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(true);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change book series name");
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
                 menu.getItem(Constants.MENU_INFO).setVisible(true);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
@@ -371,12 +381,101 @@ private Popups popups;
                 menu.getItem(Constants.MENU_All_TAG_TO_FRONT).setVisible(false);
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
-                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(false);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(oneSelected);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change book name");
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(oneSelected);
                 menu.getItem(Constants.MENU_INFO).setVisible(false);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
                 menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
                 break;
+            case EXPENSE_MAIN:
+                menu.getItem(Constants.MENU_SETTINGS).setVisible(true);
+                menu.getItem(Constants.MENU_ADD).setVisible(false);
+                menu.getItem(Constants.MENU_DONE).setVisible(false);
+                menu.getItem(Constants.MENU_DELETE).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOMIZE).setVisible(false);
+                menu.getItem(Constants.MENU_EDIT).setVisible(false);
+                menu.getItem(Constants.MENU_MOVE_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_MOVE_TO_BACK).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOM_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_SELECT_ALL).setVisible(false);
+                menu.getItem(Constants.MENU_DESELECT_ALL).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOM_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_All_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
+                menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(false);
+                menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
+                menu.getItem(Constants.MENU_INFO).setVisible(true);
+                menu.getItem(Constants.MENU_LOCK).setVisible(false);
+                menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
+                break;
+            case EXPENSE_LIST_NORMAL:
+                menu.getItem(Constants.MENU_SETTINGS).setVisible(true);
+                menu.getItem(Constants.MENU_ADD).setVisible(true);
+                menu.getItem(Constants.MENU_DONE).setVisible(false);
+                menu.getItem(Constants.MENU_DELETE).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOMIZE).setVisible(false);
+                menu.getItem(Constants.MENU_EDIT).setVisible(false);
+                menu.getItem(Constants.MENU_MOVE_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_MOVE_TO_BACK).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOM_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_SELECT_ALL).setVisible(false);
+                menu.getItem(Constants.MENU_DESELECT_ALL).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOM_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_All_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
+                menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(true);
+                menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
+                menu.getItem(Constants.MENU_INFO).setVisible(true);
+                menu.getItem(Constants.MENU_LOCK).setVisible(false);
+                menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
+                break;
+            case EXPENSE_LIST_SELECT_MODE:
+                oneSelected = lists.getCurrentList().getNumSelected() == 1;
+                menu.getItem(Constants.MENU_SETTINGS).setVisible(false);
+                menu.getItem(Constants.MENU_ADD).setVisible(false);
+                menu.getItem(Constants.MENU_DONE).setVisible(false);
+                menu.getItem(Constants.MENU_DELETE).setVisible(true);
+                menu.getItem(Constants.MENU_RANDOMIZE).setVisible(false);
+                menu.getItem(Constants.MENU_EDIT).setVisible(oneSelected);
+                menu.getItem(Constants.MENU_MOVE_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_MOVE_TO_BACK).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOM_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_SELECT_ALL).setVisible(true);
+                menu.getItem(Constants.MENU_DESELECT_ALL).setVisible(true);
+                menu.getItem(Constants.MENU_RANDOM_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_All_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
+                menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(false);
+                menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
+                menu.getItem(Constants.MENU_INFO).setVisible(false);
+                menu.getItem(Constants.MENU_LOCK).setVisible(false);
+                menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
+                break;
+            case BUDGET_NORMAL:
+                menu.getItem(Constants.MENU_SETTINGS).setVisible(true);
+                menu.getItem(Constants.MENU_ADD).setVisible(false);
+                menu.getItem(Constants.MENU_DONE).setVisible(false);
+                menu.getItem(Constants.MENU_DELETE).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOMIZE).setVisible(false);
+                menu.getItem(Constants.MENU_EDIT).setVisible(false);
+                menu.getItem(Constants.MENU_MOVE_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_MOVE_TO_BACK).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOM_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_SELECT_ALL).setVisible(false);
+                menu.getItem(Constants.MENU_DESELECT_ALL).setVisible(false);
+                menu.getItem(Constants.MENU_RANDOM_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_All_TAG_TO_FRONT).setVisible(false);
+                menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
+                menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(false);
+                menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
+                menu.getItem(Constants.MENU_INFO).setVisible(true);
+                menu.getItem(Constants.MENU_LOCK).setVisible(false);
+                menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
             default:
                 menu.getItem(Constants.MENU_SETTINGS).setVisible(true);
                 menu.getItem(Constants.MENU_ADD).setVisible(true);
@@ -552,6 +651,19 @@ private Popups popups;
             BaseListItem item = lists.getList().get(i);
             if (item instanceof ListOfListsWrapper){
                 ((ListOfListsWrapper) item).getList().setId(i);
+            }
+        }
+    }
+
+    @Override
+    public void VibratePhone(long milliseconds) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            VibratorManager vibratorManager = (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+            if (vibratorManager != null){
+                VibrationEffect effect = VibrationEffect.createOneShot(milliseconds, VibrationEffect.DEFAULT_AMPLITUDE);
+
+                CombinedVibration combinedVibration = CombinedVibration.createParallel(effect);
+                vibratorManager.vibrate(combinedVibration);
             }
         }
     }

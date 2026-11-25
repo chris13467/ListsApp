@@ -1,13 +1,11 @@
 package com.Monsoon.lists.Lists;
 
-import com.Monsoon.lists.Constants;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.ListItems.BaseListItem;
-import com.Monsoon.lists.ListItems.ListOfListsWrapper;
 
 import java.io.Serializable;
 import java.util.AbstractList;
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicLong;
 
 public abstract class baseList implements Serializable {
     protected long id;
@@ -106,7 +104,7 @@ public abstract class baseList implements Serializable {
     public boolean removeItem(int position){
         if (position >= items_.size() || position < 0) return false;
         items_.remove(position);
-        return false;
+        return true;
     }
 
     public BaseListItem getRandomItem(){

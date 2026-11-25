@@ -6,6 +6,8 @@
     <color name="numbered_list">#800000FF</color>
     <color name="book_list">#8000BCD4</color>
     <color name="book_series_list">#8003A9F4</color>
+    <color name="expense_list">#809C27B0</color>
+
     <color name="blue">#FF0000FF</color>
     <color name="clear">#00000000</color>
     <color name="red">#FFFF0000</color>
@@ -15,4 +17,5 @@
     <color name="not_read_with_upcoming">#FFEB3B</color>
     <color name="coming_soon">#009688</color>
     <color name="coming_eventually">#00BCD4</color>
+
 </resources>

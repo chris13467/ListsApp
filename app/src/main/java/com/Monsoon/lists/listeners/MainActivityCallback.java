@@ -18,5 +18,6 @@ public interface MainActivityCallback {
     public MenuState getMenuState();
     public Popups getPopupGenerator();
     public void assignIds();
+    public void VibratePhone(long milliseconds);
 
 }

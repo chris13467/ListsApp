@@ -1,14 +1,10 @@
 package com.Monsoon.lists.Lists;
 
-import com.Monsoon.lists.Constants;
-import com.Monsoon.lists.ListItems.BaseListItem;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.ListItems.BookItem;
-import com.Monsoon.lists.ListItems.NumberedItem;
-import com.Monsoon.lists.util.Tags;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.Random;
 
 public class BookList extends NumberedList {

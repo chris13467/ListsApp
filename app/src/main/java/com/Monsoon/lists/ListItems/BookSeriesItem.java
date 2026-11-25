@@ -1,5 +1,7 @@
 package com.Monsoon.lists.ListItems;
 
+import android.util.Log;
+
 import com.Monsoon.lists.Lists.BookList;
 import com.Monsoon.lists.Lists.NumberedList;
 import com.Monsoon.lists.util.Tags;
@@ -37,11 +39,37 @@ public class BookSeriesItem extends BaseListItem {
         estimatedNewReleaseDate = null;
     }
 
+    @Override
+    public void setContents(String contents) {
+        super.setContents(contents);
+        for (BaseListItem book : this.booksInSeries.getList()){
+            if (book instanceof BookItem){
+                ((BookItem) book).setSeriesTitle(contents);
+            }
+        }
+        for (BaseListItem book : this.upcomingBooks.getList()){
+            if (book instanceof BookItem){
+                ((BookItem) book).setSeriesTitle(contents);
+            }
+        }
+    }
+
     public void addBook(BookItem book){
         if (book.isUpcoming()){
             upcomingBooks.addItem(book);
         } else {
             booksInSeries.addItem(book);
+        }
+    }
+
+    public void addBook(BookItem book, int position){
+        if (book.isUpcoming()){
+            int i = position - booksInSeries.getList().size();
+            if (i <= 1) i = 1;
+            upcomingBooks.addItem(book, i);
+        } else {
+            if (position > booksInSeries.getList().size()) position = booksInSeries.getList().size();
+            booksInSeries.addItem(book, position);
         }
     }
 

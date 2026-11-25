@@ -11,12 +11,8 @@ import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.Monsoon.lists.Adapters.BookListAdapter;
 import com.Monsoon.lists.R;
-import com.Monsoon.lists.enums.ListType;
 import com.Monsoon.lists.util.Tags;
-
-import java.util.ArrayList;
 
 public class tagSelectorAdapter extends RecyclerView.Adapter <tagSelectorAdapter.ViewHolder> {
 

@@ -1,6 +1,6 @@
 package com.Monsoon.lists.enums;
 
-import com.Monsoon.lists.Constants;
+import com.Monsoon.lists.util.Constants;
 
 import java.io.Serializable;
 import java.time.LocalDate;

@@ -1,8 +1,6 @@
 package com.Monsoon.lists.Lists;
 
-import android.util.Log;
-
-import com.Monsoon.lists.Constants;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.ListItems.BaseListItem;
 import com.Monsoon.lists.ListItems.TodoItem;
 
