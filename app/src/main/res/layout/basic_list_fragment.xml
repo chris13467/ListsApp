@@ -9,9 +9,7 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/basic_list_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="@dimen/spacing_large">
+        style="@style/ListRecyclerView">
 
     </androidx.recyclerview.widget.RecyclerView>
 </androidx.core.widget.NestedScrollView>

@@ -14,35 +14,25 @@
         <!-- add boot to Series section -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/add_book_pane"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/AddItemPane"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/num_books_text_view"
-            android:visibility="gone">
+            app:layout_constraintBottom_toTopOf="@id/num_books_text_view">
 
             <TextView
                 android:id="@+id/new_book_number"
+                style="@style/NewItemNumber"
                 android:text="1"
-                android:paddingStart="@dimen/spacing_xlarge"
-                android:paddingEnd="@dimen/spacing_large"
-                android:paddingTop="@dimen/spacing_small"
-                android:paddingBottom="@dimen/spacing_small"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 app:layout_constraintEnd_toStartOf="@id/book_title_input"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toTopOf="@id/is_upcoming"/>
             <EditText
                 android:id="@+id/book_title_input"
+                style="@style/FormField"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_xlarge"
-                android:layout_marginEnd="@dimen/spacing_xlarge"
-                android:autofillHints="NONE"
-                android:inputType="text"
                 android:hint="@string/enter_book_title"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/new_book_number"
@@ -63,14 +53,9 @@
 
             <EditText
                 android:id="@+id/book_release_date_picker"
+                style="@style/FormField.Date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_xlarge"
-                android:layout_marginEnd="@dimen/spacing_xlarge"
-                android:autofillHints="NONE"
-                android:inputType="date"
-                android:focusable="false"
-                android:clickable="true"
                 android:hint="@string/select_release_date"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

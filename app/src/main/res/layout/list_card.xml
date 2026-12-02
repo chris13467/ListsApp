@@ -15,12 +15,10 @@
 
         <androidx.cardview.widget.CardView
             android:id="@+id/card_view"
+            style="@style/ListCard"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             app:layout_constraintHeight_percent="0.7"
-            app:cardCornerRadius="@dimen/card_corner_radius"
-            app:cardElevation="@dimen/card_elevation"
-            android:layout_margin="@dimen/spacing_small"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -61,20 +59,15 @@
 
     <FrameLayout
         android:id="@+id/lists_overlay"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        style="@style/SelectionOverlay"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:background="@color/transparent_gray"
-        android:visibility="gone">
+        app:layout_constraintTop_toTopOf="parent">
 
         <CheckBox
             android:id="@+id/selected_radio_list"
-            style="@android:style/Widget.CompoundButton.RadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/SelectionCheck"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
     </FrameLayout>

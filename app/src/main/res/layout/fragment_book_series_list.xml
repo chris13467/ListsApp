@@ -15,20 +15,15 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/book_series_item_add"
+            style="@style/AddItemPane"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/book_series_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone">
+            app:layout_constraintBottom_toTopOf="@id/book_series_list_view">
 
             <EditText
                 android:id="@+id/book_series_item_content_input"
+                style="@style/FormField"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_xlarge"
-                android:layout_marginEnd="@dimen/spacing_xlarge"
-                android:autofillHints="NONE"
-                android:inputType="text"
                 android:hint="@string/enter_series_name"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -40,13 +35,11 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/book_series_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            style="@style/ListRecyclerView"
             app:layout_constraintTop_toBottomOf="@id/book_series_item_add"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:padding="@dimen/spacing_large">
+            app:layout_constraintBottom_toBottomOf="parent">
 
         </androidx.recyclerview.widget.RecyclerView>
 

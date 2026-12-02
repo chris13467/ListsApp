@@ -23,11 +23,7 @@
 
             <TextView
                 android:id="@+id/income_header_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/spacing_small"
-                android:layout_marginEnd="@dimen/spacing_small"
-                android:layout_marginBottom="@dimen/spacing_large"
+                style="@style/ListRowText"
                 android:text="@string/income_header"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -36,9 +32,7 @@
 
             <View
                 android:id="@+id/divider_1"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/divider_height"
-                android:background="#1A646464"
+                style="@style/ListDivider"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
@@ -59,11 +53,7 @@
 
             <TextView
                 android:id="@+id/bills_header_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/spacing_small"
-                android:layout_marginEnd="@dimen/spacing_small"
-                android:layout_marginBottom="@dimen/spacing_large"
+                style="@style/ListRowText"
                 android:text="@string/bills_header"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -72,9 +62,7 @@
 
             <View
                 android:id="@+id/divider_2"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/divider_height"
-                android:background="#1A646464"
+                style="@style/ListDivider"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
@@ -93,11 +81,7 @@
 
             <TextView
                 android:id="@+id/debts_header_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/spacing_small"
-                android:layout_marginEnd="@dimen/spacing_small"
-                android:layout_marginBottom="@dimen/spacing_large"
+                style="@style/ListRowText"
                 android:text="@string/debts_header"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -106,9 +90,7 @@
 
             <View
                 android:id="@+id/divider_3"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/divider_height"
-                android:background="#1A646464"
+                style="@style/ListDivider"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
@@ -127,11 +109,7 @@
 
             <TextView
                 android:id="@+id/budget_header_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/spacing_small"
-                android:layout_marginEnd="@dimen/spacing_small"
-                android:layout_marginBottom="@dimen/spacing_large"
+                style="@style/ListRowText"
                 android:text="@string/budget_header"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -140,9 +118,7 @@
 
             <View
                 android:id="@+id/divider_4"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/divider_height"
-                android:background="#1A646464"
+                style="@style/ListDivider"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
@@ -161,11 +137,7 @@
 
             <TextView
                 android:id="@+id/priority_header_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/spacing_small"
-                android:layout_marginEnd="@dimen/spacing_small"
-                android:layout_marginBottom="@dimen/spacing_large"
+                style="@style/ListRowText"
                 android:text="@string/priority_header"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -174,9 +146,7 @@
 
             <View
                 android:id="@+id/divider_5"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/divider_height"
-                android:background="#1A646464"
+                style="@style/ListDivider"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
@@ -196,11 +166,7 @@
 
             <TextView
                 android:id="@+id/Payoff_header_text"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/spacing_small"
-                android:layout_marginEnd="@dimen/spacing_small"
-                android:layout_marginBottom="@dimen/spacing_large"
+                style="@style/ListRowText"
                 android:text="@string/payoff_header"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -209,9 +175,7 @@
 
             <View
                 android:id="@+id/divider_6"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/divider_height"
-                android:background="#1A646464"
+                style="@style/ListDivider"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>

@@ -16,20 +16,15 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/list_add"
+            style="@style/AddItemPane"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/ListsView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone">
+            app:layout_constraintBottom_toTopOf="@id/ListsView">
 
             <EditText
                 android:id="@+id/list_content_input"
+                style="@style/FormField"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_xlarge"
-                android:layout_marginEnd="@dimen/spacing_xlarge"
-                android:autofillHints="NONE"
-                android:inputType="text"
                 android:hint="@string/enter_item_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

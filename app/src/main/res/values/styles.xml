@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Styles for views that repeat across layouts. Constraints, ids and anything that
+         differs between uses stay in the layout files. -->
+
+    <!-- Thin line under each list row -->
+    <style name="ListDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/divider_height</item>
+        <item name="android:background">@color/divider</item>
+    </style>
+
+    <!-- A line of text in a list row or section (expense rows, budget header, expense sections) -->
+    <style name="ListRowText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginStart">@dimen/spacing_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_small</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_large</item>
+    </style>
+
+    <!-- The position number at the start of a numbered or book row -->
+    <style name="ItemNumberText">
+        <item name="android:layout_width">@dimen/item_number_width</item>
+        <item name="android:layout_marginStart">@dimen/spacing_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_small</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+    </style>
+
+    <!-- The main text of a numbered or book row, filling the rest of the row -->
+    <style name="ItemTitleText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/spacing_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_small</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+        <item name="android:textSize">@dimen/text_size_item</item>
+    </style>
+
+    <!-- The tappable insert position shown next to the new item field -->
+    <style name="NewItemNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">@dimen/spacing_xlarge</item>
+        <item name="android:paddingEnd">@dimen/spacing_large</item>
+        <item name="android:paddingTop">@dimen/spacing_small</item>
+        <item name="android:paddingBottom">@dimen/spacing_small</item>
+    </style>
+
+    <!-- The pane at the top of a list screen that opens when adding or editing an item -->
+    <style name="AddItemPane">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <!-- Text fields in the add item panes -->
+    <style name="FormField">
+        <item name="android:layout_marginStart">@dimen/spacing_xlarge</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_xlarge</item>
+        <item name="android:autofillHints">NONE</item>
+        <item name="android:inputType">text</item>
+    </style>
+
+    <!-- A field that opens the date picker when tapped instead of taking typed text -->
+    <style name="FormField.Date">
+        <item name="android:inputType">date</item>
+        <item name="android:focusable">false</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <!-- Full-width fields stacked one under another, as in the expense form -->
+    <style name="FormField.Stacked">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_xlarge</item>
+    </style>
+
+    <style name="FormField.Stacked.Date">
+        <item name="android:inputType">date</item>
+        <item name="android:focusable">false</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <style name="FormField.Stacked.Decimal">
+        <item name="android:inputType">numberDecimal</item>
+    </style>
+
+    <!-- The list of items that fills a list screen -->
+    <style name="ListRecyclerView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:padding">@dimen/spacing_large</item>
+    </style>
+
+    <!-- Section header and list on the book release tracker -->
+    <style name="TrackerHeader">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_margin">@dimen/spacing_large</item>
+    </style>
+
+    <style name="TrackerList">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_margin">@dimen/spacing_large</item>
+    </style>
+
+    <!-- The custom content of a popup dialog -->
+    <style name="DialogContent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/spacing_xlarge</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- A card in a grid of lists or list types -->
+    <style name="ListCard">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="android:layout_margin">@dimen/spacing_small</item>
+    </style>
+
+    <!-- The gray cover and check button shown over an item in select mode -->
+    <style name="SelectionOverlay">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:background">@color/transparent_gray</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="SelectionCheck" parent="@android:style/Widget.CompoundButton.RadioButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+</resources>
