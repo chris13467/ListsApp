@@ -115,4 +115,16 @@
         android:orderInCategory="100"
         app:showAsAction="never" />
 
+    <!-- Backup items go after Settings so the index constants above don't shift -->
+    <!-- Const: MENU_EXPORT_BACKUP -->
+    <item android:id="@+id/action_export_backup"
+        android:title="Export backup…"
+        android:orderInCategory="101"
+        app:showAsAction="never" />
+    <!-- Const: MENU_RESTORE_BACKUP -->
+    <item android:id="@+id/action_restore_backup"
+        android:title="Restore from backup…"
+        android:orderInCategory="102"
+        app:showAsAction="never" />
+
 </menu>

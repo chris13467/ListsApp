@@ -2,6 +2,9 @@ package com.Monsoon.lists;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -9,11 +12,16 @@ import com.Monsoon.lists.ListItems.BaseListItem;
 import com.Monsoon.lists.ListItems.ListOfListsWrapper;
 import com.Monsoon.lists.Lists.BookSeriesList;
 import com.Monsoon.lists.Lists.ListOfLists;
+import com.Monsoon.lists.backup.BackupSerializer;
+import com.Monsoon.lists.backup.BackupStorage;
 import com.Monsoon.lists.enums.MenuState;
 import com.Monsoon.lists.listeners.MainActivityCallback;
 import com.Monsoon.lists.listeners.OnMenuItemPressed;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -29,8 +37,11 @@ import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.util.Log;
+import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -56,6 +67,17 @@ private OnMenuItemPressed menuListener;
 
 private Popups popups;
 
+private static final String TAG = "MainActivity";
+
+// True after a failed load, so the empty data the app started with doesn't overwrite good backups.
+private boolean autoBackupPaused = false;
+
+private final ActivityResultLauncher<String> exportBackupLauncher =
+        registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), this::onExportTargetChosen);
+
+private final ActivityResultLauncher<String[]> restoreBackupLauncher =
+        registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::onRestoreFileChosen);
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,9 +92,30 @@ private Popups popups;
             lists = ListOfLists.getListFirstOnFirstLoad(settings);
             SaveData(lists, Constants.LIST_FILE_NAME);
         } else {
-            settings = (Settings) LoadData(Constants.SETTINGS_FILE_NAME);
-            lists = (ListOfLists) LoadData(Constants.LIST_FILE_NAME);
+            settings = (Settings) TryLoadData(Constants.SETTINGS_FILE_NAME);
+            lists = (ListOfLists) TryLoadData(Constants.LIST_FILE_NAME);
         }
+
+        // If the saved data couldn't be read, keep the unreadable files aside and start empty
+        // instead of crashing, then offer to restore from a backup (shown once the UI is up).
+        boolean loadFailed = false;
+        if (settings == null) {
+            SetAsideUnreadableFile(Constants.SETTINGS_FILE_NAME);
+            settings = new Settings();
+            SaveData(settings, Constants.SETTINGS_FILE_NAME);
+            loadFailed = true;
+        }
+        if (lists == null) {
+            SetAsideUnreadableFile(Constants.LIST_FILE_NAME);
+            lists = ListOfLists.getListFirstOnFirstLoad(settings);
+            SaveData(lists, Constants.LIST_FILE_NAME);
+            loadFailed = true;
+        }
+
+        // Back up what was loaded straight away, so data from before this version is protected.
+        // Skipped after a failed load so an empty list doesn't replace the last good backup.
+        autoBackupPaused = loadFailed;
+        BackupDataToSharedStorage();
 
 
         menuState = MenuState.LIST_OF_LISTS_NORMAL;
@@ -88,6 +131,7 @@ private Popups popups;
 
         popups = new Popups(this, getLayoutInflater());
 
+        if (loadFailed) ShowLoadFailedDialog();
     }
 
     @NonNull
@@ -499,6 +543,9 @@ private Popups popups;
                 menu.getItem(Constants.MENU_UNLOCK).setVisible(false);
 
         }
+        boolean showBackupItems = menuState == MenuState.LIST_OF_LISTS_NORMAL;
+        menu.getItem(Constants.MENU_EXPORT_BACKUP).setVisible(showBackupItems);
+        menu.getItem(Constants.MENU_RESTORE_BACKUP).setVisible(showBackupItems);
         return true;
     }
 
@@ -585,6 +632,16 @@ private Popups popups;
             //Todo
         }
 
+        if (id == R.id.action_export_backup){
+            exportBackupLauncher.launch(BackupStorage.suggestedExportName());
+            return true;
+        }
+
+        if (id == R.id.action_restore_backup){
+            restoreBackupLauncher.launch(new String[]{"application/json", "application/octet-stream", "text/plain"});
+            return true;
+        }
+
         return super.onOptionsItemSelected(item);
     }
 
@@ -619,11 +676,13 @@ private Popups popups;
     public void OnListChange(){
         lists.moveCurrentListToFront();
         SaveData(lists, Constants.LIST_FILE_NAME);
+        BackupDataToSharedStorage();
     }
 
     @Override
     public void OnSettingsChanged(){
         SaveData(settings, Constants.SETTINGS_FILE_NAME);
+        BackupDataToSharedStorage();
     }
 
     @Override
@@ -680,6 +739,124 @@ private Popups popups;
             throw new RuntimeException(e);
         }
     }
+
+    /** Like LoadData, but returns null instead of crashing when the file can't be read. */
+    private Object TryLoadData(String fileName){
+        try {
+            return LoadData(fileName);
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Couldn't load " + fileName, e);
+            return null;
+        }
+    }
+
+    /** Renames an unreadable data file so the next save doesn't overwrite it. */
+    private void SetAsideUnreadableFile(String fileName){
+        File file = new File(getFilesDir(), fileName);
+        if (!file.exists()) return;
+        File aside = new File(getFilesDir(), fileName + ".unreadable-" + System.currentTimeMillis());
+        if (!file.renameTo(aside)) Log.e(TAG, "Couldn't set aside " + fileName);
+    }
+
+    //region Backups in shared storage (Documents/ListsApp)
+
+    private String BuildBackupJson(){
+        int versionCode = 0;
+        String versionName = "";
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            versionCode = (int) info.getLongVersionCode();
+            versionName = info.versionName;
+        } catch (PackageManager.NameNotFoundException ignored) {}
+        return BackupSerializer.toJson(lists, settings, versionCode, versionName);
+    }
+
+    /** Writes Documents/ListsApp/lists_backup.json (and today's copy) in the background. */
+    private void BackupDataToSharedStorage(){
+        if (autoBackupPaused) return;
+        try {
+            BackupStorage.writeAutoBackupAsync(this, BuildBackupJson());
+        } catch (RuntimeException e) {
+            // A backup problem must never stop the app from saving or running.
+            Log.e(TAG, "Couldn't build backup", e);
+        }
+    }
+
+    private void onExportTargetChosen(Uri uri){
+        if (uri == null) return;
+        try {
+            BackupStorage.writeToUri(this, uri, BuildBackupJson());
+            Toast.makeText(this, "Backup saved", Toast.LENGTH_SHORT).show();
+        } catch (IOException | RuntimeException e) {
+            Log.e(TAG, "Export failed", e);
+            Toast.makeText(this, "Couldn't save the backup", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void onRestoreFileChosen(Uri uri){
+        if (uri == null) return;
+        BackupSerializer.Backup backup;
+        try {
+            backup = BackupSerializer.fromJson(BackupStorage.readFromUri(this, uri));
+        } catch (BackupSerializer.BackupFormatException e) {
+            Log.e(TAG, "Restore failed", e);
+            new AlertDialog.Builder(this)
+                    .setTitle("Can't restore")
+                    .setMessage(e.getMessage())
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return;
+        } catch (IOException e) {
+            Log.e(TAG, "Restore failed", e);
+            Toast.makeText(this, "Couldn't open that file", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        String made = backup.createdAt == null ? "an unknown date" : backup.createdAt.replace('T', ' ').replaceAll("(\\.\\d+)?Z$", " UTC");
+        new AlertDialog.Builder(this)
+                .setTitle("Restore backup?")
+                .setMessage("This replaces all your lists with the " + backup.listCount()
+                        + " list(s) in the backup from " + made + ".\n\n"
+                        + "Your current lists are saved first to " + BackupStorage.FOLDER + ".")
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton("Restore", (d, w) -> ApplyRestore(backup))
+                .show();
+    }
+
+    private void ApplyRestore(BackupSerializer.Backup backup){
+        try {
+            BackupStorage.writeBeforeRestoreCopy(this, BuildBackupJson());
+        } catch (IOException | RuntimeException e) {
+            Log.e(TAG, "Couldn't save a copy before restoring", e);
+            new AlertDialog.Builder(this)
+                    .setTitle("Restore stopped")
+                    .setMessage("Couldn't save a copy of your current lists first, so nothing was changed.")
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return;
+        }
+        autoBackupPaused = false;
+        settings = backup.settings;
+        lists = backup.lists;
+        SaveData(settings, Constants.SETTINGS_FILE_NAME);
+        SaveData(lists, Constants.LIST_FILE_NAME);
+        BackupDataToSharedStorage();
+        Toast.makeText(this, "Backup restored", Toast.LENGTH_SHORT).show();
+        recreate();
+    }
+
+    private void ShowLoadFailedDialog(){
+        new AlertDialog.Builder(this)
+                .setTitle("Couldn't load your lists")
+                .setMessage("Your saved lists couldn't be read, so the app started empty. The old file was kept.\n\n"
+                        + "You can restore from a backup in " + BackupStorage.FOLDER + ".")
+                .setNegativeButton("Not now", null)
+                .setPositiveButton("Restore", (d, w) ->
+                        restoreBackupLauncher.launch(new String[]{"application/json", "application/octet-stream", "text/plain"}))
+                .show();
+    }
+
+    //endregion
 
     private Object LoadData(String fileName){
         Object out;
