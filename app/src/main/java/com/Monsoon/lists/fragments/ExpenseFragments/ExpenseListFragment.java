@@ -25,11 +25,11 @@ import com.Monsoon.lists.enums.MenuState;
 import com.Monsoon.lists.fragments.ParentFragments.AbstractListFragment;
 import com.Monsoon.lists.listeners.onListItemClickedListener;
 import com.Monsoon.lists.util.ErrorChecker;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.util.Popup.Popups;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
 public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseListBinding, ExpenseList, ExpenseItem, ExpenseListAdapter.ViewHolder> {
 
@@ -65,8 +65,8 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
         binding.expenseListView.setAdapter(adapter);
 
         // expense name
-        binding.expenseName.setHint(String.format(Locale.US,"%s name (Required)", getChargeType()));
-        binding.expenseCompany.setHint(String.format(Locale.US,"%s company (Required)", getChargeType()));
+        binding.expenseName.setHint(getString(R.string.hint_expense_name, getChargeType()));
+        binding.expenseCompany.setHint(getString(R.string.hint_expense_company, getChargeType()));
 
         binding.startDatePicker.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -94,7 +94,7 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
             }
         });
 
-        String[] frequencyLabels = Frequency.getLabels();
+        String[] frequencyLabels = Frequency.getLabels(requireContext());
         ArrayAdapter<String> frequencyAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, frequencyLabels);
         frequencyAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.frequencyDropDown.setAdapter(frequencyAdapter);
@@ -102,13 +102,13 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
         binding.minimumPaymentAmount.setHint(getMinimumPaymentAmountHint());
         if (list.getListMode() == ExpenseList.ListMode.DEBTS){
             binding.budgetedPaymentAmount.setVisibility(View.VISIBLE);
-            binding.budgetedPaymentAmount.setHint("Budgeted Payment amount (optional)");
+            binding.budgetedPaymentAmount.setHint(R.string.hint_budgeted_payment);
             binding.principleAmount.setVisibility(View.VISIBLE);
-            binding.principleAmount.setHint("Principle amount (Required)");
+            binding.principleAmount.setHint(R.string.hint_principle);
             binding.interestRateAmount.setVisibility(View.VISIBLE);
-            binding.interestRateAmount.setHint("Interest rate amount (Required)");
+            binding.interestRateAmount.setHint(R.string.hint_interest_rate);
             binding.creditCardLimitAmount.setVisibility(View.VISIBLE);
-            binding.creditCardLimitAmount.setHint("Credit limit amount (optional)");
+            binding.creditCardLimitAmount.setHint(R.string.hint_credit_limit);
         } else {
             binding.budgetedPaymentAmount.setVisibility(View.GONE);
             binding.principleAmount.setVisibility(View.GONE);
@@ -128,57 +128,57 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
         resetAllViewColors();
         if (!ErrorChecker.checkValidStringInput(binding.expenseName)){
             setViewRed(binding.expenseName);
-            sb.append(getChargeType()).append(" must have a name.\n");
+            sb.append(getString(R.string.error_needs_name, getChargeType())).append("\n");
             result = false;
         }
         if (!ErrorChecker.checkValidStringInput(binding.expenseCompany)){
             setViewRed(binding.expenseCompany);
-            sb.append(getChargeType()).append(" must have a company name.\n");
+            sb.append(getString(R.string.error_needs_company, getChargeType())).append("\n");
             result = false;
         }
         if (!ErrorChecker.checkValidDateInput(binding.startDatePicker, false)){
             setViewRed(binding.startDatePicker);
-            sb.append(getChargeType()).append(" must have a start date.\n");
+            sb.append(getString(R.string.error_needs_start_date, getChargeType())).append("\n");
             result = false;
         }
         if (!ErrorChecker.checkValidDateInput(binding.endDatePicker, true)){
             setViewRed(binding.endDatePicker);
-            sb.append("Invalid end date (you should never see this).\n");
+            sb.append(getString(R.string.error_invalid_end_date)).append("\n");
             result = false;
         }
         if (!ErrorChecker.checkValidSpinnerInput(binding.frequencyDropDown)){
             setViewRed(binding.frequencyDropDown);
-            sb.append("Frequency option must be selected\n");
+            sb.append(getString(R.string.error_needs_frequency)).append("\n");
             result = false;
         }
         if (!ErrorChecker.checkValidCurrencyInput(binding.minimumPaymentAmount, false)){
             setViewRed(binding.minimumPaymentAmount);
             if (list.getListMode() == ExpenseList.ListMode.DEBTS){
-                sb.append("Minimum payment must have a value of 0 or more.\n");
+                sb.append(getString(R.string.error_minimum_payment)).append("\n");
             } else {
-                sb.append(getChargeType()).append(" amount must have a value of 0 or more.\n");
+                sb.append(getString(R.string.error_amount, getChargeType())).append("\n");
             }
             result = false;
         }
         if (list.getListMode() == ExpenseList.ListMode.DEBTS){
             if (!ErrorChecker.checkValidCurrencyInput(binding.budgetedPaymentAmount, true)){
                 setViewRed(binding.budgetedPaymentAmount);
-                sb.append("Budgeted payments must have a value of 0 or more.\n");
+                sb.append(getString(R.string.error_budgeted_payment)).append("\n");
                 result = false;
             }
             if (!ErrorChecker.checkValidCurrencyInput(binding.principleAmount, false)){
                 setViewRed(binding.principleAmount);
-                sb.append("Principle amount must have a value of 0 or more.\n");
+                sb.append(getString(R.string.error_principle)).append("\n");
                 result = false;
             }
             if (!ErrorChecker.checkValidPercentageInput(binding.interestRateAmount, false)){
                 setViewRed(binding.interestRateAmount);
-                sb.append("Interest rate must have a value between 0 and 100\n");
+                sb.append(getString(R.string.error_interest_rate)).append("\n");
                 result = false;
             }
             if (! ErrorChecker.checkValidCurrencyInput(binding.creditCardLimitAmount, true)){
                 setViewRed(binding.creditCardLimitAmount);
-                sb.append("Credit card limit must have a value of 0 or more.\n");
+                sb.append(getString(R.string.error_credit_limit)).append("\n");
                 result = false;
             }
         }
@@ -241,15 +241,15 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
         binding.expenseCompany.setText(editItem.getCompany());
         binding.startDatePicker.setText(
                 editItem.getStartDate()
-                        .format(DateTimeFormatter.ofPattern("MM/dd/yyyy"))
+                        .format(DateTimeFormatter.ofPattern(Constants.DATE_FORMAT))
         );
         if (editItem.getEndDate() != null){
             binding.endDatePicker.setText(
                     editItem.getEndDate()
-                            .format(DateTimeFormatter.ofPattern("MM/dd/yyyy"))
+                            .format(DateTimeFormatter.ofPattern(Constants.DATE_FORMAT))
             );
         }
-        binding.frequencyDropDown.setSelection(editItem.getCurrentChargeInfo().getFrequency().index);
+        binding.frequencyDropDown.setSelection(editItem.getCurrentChargeInfo().getFrequency().getSpinnerPosition());
         binding.minimumPaymentAmount.setText(String.valueOf(editItem.getCurrentChargeInfo().getCurrentMinimumChargeAmount()));
         if(editItem instanceof DebtItem){
             binding.budgetedPaymentAmount.setText(String.valueOf(editItem.getCurrentChargeInfo().getCurrentBudgetedAmount()));
@@ -263,18 +263,18 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
 
 
     private String getChargeType(){
-        if (list.getListMode() == ExpenseList.ListMode.INCOME) return "Income source";
-        else return "Charge";
+        if (list.getListMode() == ExpenseList.ListMode.INCOME) return getString(R.string.expense_kind_income_source);
+        else return getString(R.string.expense_kind_charge);
     }
 
     private String getMinimumPaymentAmountHint(){
         switch (list.getListMode()){
             case INCOME:
-                return "Takehome Paycheck amount (Required)";
+                return getString(R.string.hint_takehome_paycheck);
             case BILLS:
-                return "Charge Amount (Required)";
+                return getString(R.string.hint_charge_amount);
             case DEBTS:
-                return "Minimum Payment amount (Required)";
+                return getString(R.string.hint_minimum_payment);
         }
         return "";
     }
@@ -308,12 +308,12 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
         double chargeAmount = Double.parseDouble(
                 binding.minimumPaymentAmount.getText().toString()
         );
-        Frequency frequency = Frequency.getFrequencyByLabel(
-                binding.frequencyDropDown.getSelectedItem().toString()
+        Frequency frequency = Frequency.getFrequencyBySpinnerPosition(
+                binding.frequencyDropDown.getSelectedItemPosition()
         );
         LocalDate startDate = LocalDate.parse(
                 binding.startDatePicker.getText().toString(),
-                DateTimeFormatter.ofPattern("MM/dd/yyyy")
+                DateTimeFormatter.ofPattern(Constants.DATE_FORMAT)
         );
         if (list.getListMode() == ExpenseList.ListMode.DEBTS){
             double principle = Double.parseDouble(
@@ -342,7 +342,7 @@ public class ExpenseListFragment extends AbstractListFragment<FragmentExpenseLis
             item.getCurrentChargeInfo().setEndDate(
                     LocalDate.parse(
                             binding.endDatePicker.getText().toString(),
-                            DateTimeFormatter.ofPattern("MM/dd/yyyy")
+                            DateTimeFormatter.ofPattern(Constants.DATE_FORMAT)
                     )
             );
         }

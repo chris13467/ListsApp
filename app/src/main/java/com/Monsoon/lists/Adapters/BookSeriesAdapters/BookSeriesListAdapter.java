@@ -51,7 +51,7 @@ public class BookSeriesListAdapter extends AbstractListAdapter<BookSeriesList, B
                 circleIcon.setImageTintList(ColorStateList.valueOf(
                         ContextCompat.getColor(itemView.getContext(), R.color.not_read_no_upcoming)));
             }
-            tagTextView.setText(Util.getTagsString(item.getTags(), false));
+            tagTextView.setText(Util.getTagsString(itemView.getContext(), item.getTags(), false));
         }
 
         @Override

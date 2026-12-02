@@ -15,33 +15,23 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/book_item_add"
+            style="@style/AddItemPane"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/book_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone">
+            app:layout_constraintBottom_toTopOf="@id/book_list_view">
 
             <TextView
                 android:id="@+id/new_list_number"
+                style="@style/NewItemNumber"
                 android:text="1"
-                android:paddingStart="24dp"
-                android:paddingEnd="16dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 app:layout_constraintEnd_toStartOf="@id/book_item_content_input"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toTopOf="@id/book_tags_text_view"/>
             <EditText
                 android:id="@+id/book_item_content_input"
+                style="@style/FormField"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:autofillHints="NONE"
-                android:inputType="text"
                 android:hint="@string/enter_item_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/new_list_number"
@@ -49,10 +39,10 @@
                 app:layout_constraintBottom_toTopOf="@id/book_tags_text_view"/>
             <TextView
                 android:id="@+id/book_tags_text_view"
-                android:padding="8dp"
+                android:padding="@dimen/spacing_small"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tags: "
+                android:text="@string/tags_prefix"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/book_item_content_input"
@@ -62,13 +52,11 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/book_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            style="@style/ListRecyclerView"
             app:layout_constraintTop_toBottomOf="@id/book_item_add"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:padding="16dp">
+            app:layout_constraintBottom_toBottomOf="parent">
 
         </androidx.recyclerview.widget.RecyclerView>
 

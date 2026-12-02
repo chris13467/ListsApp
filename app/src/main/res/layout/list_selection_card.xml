@@ -15,11 +15,9 @@
 
         <androidx.cardview.widget.CardView
             android:id="@+id/card_view"
+            style="@style/ListCard"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:cardCornerRadius="8dp"
-            app:cardElevation="2dp"
-            android:layout_margin="8dp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -30,7 +28,7 @@
                 android:id="@+id/list_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="test"
+                tools:text="Book"
                 android:layout_gravity="center"
                 android:gravity="center"/>
 

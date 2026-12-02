@@ -13,10 +13,8 @@
 
         <TextView
             android:id="@+id/upcoming_books_banner"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="UPCOMING BOOKS"
-            android:layout_margin="16dp"
+            style="@style/TrackerHeader"
+            android:text="@string/upcoming_books_header"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -24,22 +22,18 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/book_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            style="@style/TrackerList"
             app:layout_constraintTop_toBottomOf="@id/upcoming_books_banner"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/estimated_upcoming_books_banner"
-            android:layout_margin="16dp">
+            app:layout_constraintBottom_toTopOf="@id/estimated_upcoming_books_banner">
 
         </androidx.recyclerview.widget.RecyclerView>
 
         <TextView
             android:id="@+id/estimated_upcoming_books_banner"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ESTIMATED BOOK RELEASE DATES"
-            android:layout_margin="16dp"
+            style="@style/TrackerHeader"
+            android:text="@string/estimated_release_dates_header"
             app:layout_constraintTop_toBottomOf="@id/book_list_view"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -47,13 +41,11 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/estimated_book_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            style="@style/TrackerList"
             app:layout_constraintTop_toBottomOf="@id/estimated_upcoming_books_banner"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_margin="16dp">
+            app:layout_constraintBottom_toBottomOf="parent">
 
         </androidx.recyclerview.widget.RecyclerView>
 

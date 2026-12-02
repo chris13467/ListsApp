@@ -18,21 +18,13 @@
 
         <TextView
             android:id="@+id/book_number_view"
-            android:layout_width="50dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="8dp"/>
+            style="@style/ItemNumberText"
+            android:layout_height="wrap_content"/>
 
         <TextView
             android:id="@+id/book_item_text"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="8dp"
-            android:textSize="8pt"/>
+            style="@style/ItemTitleText"
+            android:layout_height="wrap_content"/>
 
     </LinearLayout>
 
@@ -43,7 +35,7 @@
         android:layout_height="wrap_content"
         android:src="@android:drawable/ic_menu_revert"
         android:background="@color/clear"
-        android:text="Read"
+        android:text="@string/read"
         app:layout_constraintTop_toTopOf="@id/book_list_item_linear_layout"
         app:layout_constraintStart_toEndOf="@id/book_list_item_linear_layout"
         app:layout_constraintEnd_toEndOf="parent"
@@ -61,9 +53,7 @@
 
     <View
         android:id="@+id/divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#1A646464"
+        style="@style/ListDivider"
         app:layout_constraintTop_toBottomOf="@id/release_date_text_view"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

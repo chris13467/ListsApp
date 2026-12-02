@@ -94,12 +94,13 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
             if (!loaded.unreadable.isEmpty()) {
                 StringBuilder names = new StringBuilder();
                 for (UnreadableListEntity bad : loaded.unreadable) {
-                    names.append("\n• ").append(bad.name.isEmpty() ? "(no name)" : bad.name);
+                    names.append(getString(R.string.unreadable_list_bullet,
+                            bad.name.isEmpty() ? getString(R.string.no_name) : bad.name));
                 }
-                problemMessage = loaded.unreadable.size() + " list(s) couldn't be loaded and were set aside, unchanged, so they aren't lost:"
-                        + names + "\n\nThe rest of your lists loaded normally.";
+                problemMessage = getString(R.string.load_problem_unreadable_lists,
+                        loaded.unreadable.size(), names.toString());
             } else if (loaded.settingsReset) {
-                problemMessage = "Your settings couldn't be loaded and were reset. Your lists are fine.";
+                problemMessage = getString(R.string.load_problem_settings_reset);
             }
         } else if (!prefs.getBoolean(Constants.FIRST_OPEN, true)) {
             // First run with the database: bring the data over from the old Lists.dat/Settings.dat.
@@ -114,7 +115,7 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
                 // Keep the unreadable file aside, start empty instead of crashing, offer a restore.
                 SetAsideUnreadableFile(Constants.LIST_FILE_NAME);
                 lists = ListOfLists.getListFirstOnFirstLoad(settings);
-                problemMessage = "Your saved lists couldn't be read, so the app started empty. The old file was kept.";
+                problemMessage = getString(R.string.load_problem_lists_unreadable);
             } else {
                 lists.relinkAfterRestore(settings);
             }
@@ -364,7 +365,7 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(true);
                 menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(true);
-                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change list name");
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle(R.string.menu_change_list_name);
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
                 menu.getItem(Constants.MENU_INFO).setVisible(true);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
@@ -388,7 +389,7 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
                 menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(oneSelected);
-                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change book series name");
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle(R.string.menu_change_book_series_name);
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(oneSelected);
                 menu.getItem(Constants.MENU_INFO).setVisible(false);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
@@ -411,7 +412,7 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(true);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
                 menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(true);
-                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change book series name");
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle(R.string.menu_change_book_series_name);
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(false);
                 menu.getItem(Constants.MENU_INFO).setVisible(true);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
@@ -435,7 +436,7 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
                 menu.getItem(Constants.MENU_CALC_NEW_RELEASE_DATE).setVisible(false);
                 menu.getItem(Constants.MENU_SHOW_RELEASE_TRACKER).setVisible(false);
                 menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setVisible(oneSelected);
-                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle("Change book name");
+                menu.getItem(Constants.MENU_CHANGE_LIST_NAME).setTitle(R.string.menu_change_book_name);
                 menu.getItem(Constants.MENU_ADD_TO_OTHER_LIST).setVisible(oneSelected);
                 menu.getItem(Constants.MENU_INFO).setVisible(false);
                 menu.getItem(Constants.MENU_LOCK).setVisible(false);
@@ -769,10 +770,10 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
         if (uri == null) return;
         try {
             BackupStorage.writeToUri(this, uri, BuildBackupJson());
-            Toast.makeText(this, "Backup saved", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.backup_saved, Toast.LENGTH_SHORT).show();
         } catch (IOException | RuntimeException e) {
             Log.e(TAG, "Export failed", e);
-            Toast.makeText(this, "Couldn't save the backup", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.backup_save_failed, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -784,25 +785,24 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
         } catch (BackupSerializer.BackupFormatException e) {
             Log.e(TAG, "Restore failed", e);
             new AlertDialog.Builder(this)
-                    .setTitle("Can't restore")
-                    .setMessage(e.getMessage())
-                    .setPositiveButton(android.R.string.ok, null)
+                    .setTitle(R.string.backup_cant_restore)
+                    .setMessage(BackupErrorMessage(e.reason))
+                    .setPositiveButton(R.string.ok, null)
                     .show();
             return;
         } catch (IOException e) {
             Log.e(TAG, "Restore failed", e);
-            Toast.makeText(this, "Couldn't open that file", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.backup_open_failed, Toast.LENGTH_LONG).show();
             return;
         }
 
-        String made = backup.createdAt == null ? "an unknown date" : backup.createdAt.replace('T', ' ').replaceAll("(\\.\\d+)?Z$", " UTC");
+        String made = backup.createdAt == null ? getString(R.string.backup_unknown_date) : backup.createdAt.replace('T', ' ').replaceAll("(\\.\\d+)?Z$", " UTC");
         new AlertDialog.Builder(this)
-                .setTitle("Restore backup?")
-                .setMessage("This replaces all your lists with the " + backup.listCount()
-                        + " list(s) in the backup from " + made + ".\n\n"
-                        + "Your current lists are saved first to " + BackupStorage.FOLDER + ".")
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton("Restore", (d, w) -> ApplyRestore(backup))
+                .setTitle(R.string.backup_restore_title)
+                .setMessage(getString(R.string.backup_restore_message,
+                        backup.listCount(), made, BackupStorage.FOLDER))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.restore, (d, w) -> ApplyRestore(backup))
                 .show();
     }
 
@@ -812,26 +812,34 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
         } catch (IOException | RuntimeException e) {
             Log.e(TAG, "Couldn't save a copy before restoring", e);
             new AlertDialog.Builder(this)
-                    .setTitle("Restore stopped")
-                    .setMessage("Couldn't save a copy of your current lists first, so nothing was changed.")
-                    .setPositiveButton(android.R.string.ok, null)
+                    .setTitle(R.string.backup_restore_stopped)
+                    .setMessage(R.string.backup_restore_stopped_message)
+                    .setPositiveButton(R.string.ok, null)
                     .show();
             return;
         }
         settings = backup.settings;
         lists = backup.lists;
         repository.saveNow(lists, settings);
-        Toast.makeText(this, "Backup restored", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.backup_restored, Toast.LENGTH_SHORT).show();
         recreate();
+    }
+
+    private String BackupErrorMessage(BackupSerializer.BackupFormatException.Reason reason){
+        switch (reason){
+            case TOO_NEW: return getString(R.string.backup_error_too_new);
+            case DAMAGED: return getString(R.string.backup_error_damaged);
+            case NO_LISTS: return getString(R.string.backup_error_no_lists);
+            default: return getString(R.string.backup_error_not_a_backup);
+        }
     }
 
     private void ShowLoadProblemDialog(String message){
         new AlertDialog.Builder(this)
-                .setTitle("Couldn't load everything")
-                .setMessage(message + "\n\n"
-                        + "If you exported a backup, you can restore it now.")
-                .setNegativeButton("Not now", null)
-                .setPositiveButton("Restore", (d, w) ->
+                .setTitle(R.string.load_problem_title)
+                .setMessage(getString(R.string.load_problem_message, message))
+                .setNegativeButton(R.string.not_now, null)
+                .setPositiveButton(R.string.restore, (d, w) ->
                         restoreBackupLauncher.launch(new String[]{"application/json", "application/octet-stream", "text/plain"}))
                 .show();
     }

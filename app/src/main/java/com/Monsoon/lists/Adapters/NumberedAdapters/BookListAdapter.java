@@ -39,7 +39,7 @@ public class BookListAdapter extends AbstractListAdapter<BookList, BookItem, Boo
             setUniversalViewBinding(item, listener, isSelectMode);
             textContent.setText(item.getContents());
             queueNumberView.setText(String.valueOf(item.getPosition()+1));
-            tagsView.setText(Util.getTagsString(item.getTags(), false));
+            tagsView.setText(Util.getTagsString(itemView.getContext(), item.getTags(), false));
             if (item.isLocked()){
                 lockIcon.setImageResource(R.drawable.baseline_lock_24);
             } else {

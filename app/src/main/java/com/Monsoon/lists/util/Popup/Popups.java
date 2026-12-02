@@ -71,15 +71,16 @@ public class Popups {
 
         // Initialize the NumberPicker from the custom layout
         RecyclerView listSelector = dialogView.findViewById(R.id.list_selector_list);
-        listSelector.setLayoutManager(new GridLayoutManager(context, 2));
+        listSelector.setLayoutManager(new GridLayoutManager(context,
+                context.getResources().getInteger(R.integer.list_type_picker_columns)));
 
         // Build the AlertDialog
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle("Select a list Type");
+        builder.setTitle(R.string.select_list_type);
         builder.setView(dialogView);
 
         // Set negative (Cancel) button action
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+        builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.dismiss();
@@ -108,12 +109,13 @@ public class Popups {
         // Initialize the NumberPicker from the custom layout
         EditText addTagEditText = dialogView.findViewById(R.id.add_tag_edit_text);
         RecyclerView listSelector = dialogView.findViewById(R.id.list_selector_list);
-        listSelector.setLayoutManager(new GridLayoutManager(context, 3));
+        listSelector.setLayoutManager(new GridLayoutManager(context,
+                context.getResources().getInteger(R.integer.tag_picker_columns)));
 
 
         // Build the AlertDialog
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle("Selected tags to add");
+        builder.setTitle(R.string.select_tags_to_add);
         builder.setView(dialogView);
 
 
@@ -129,7 +131,7 @@ public class Popups {
         });
 
         // Set positive (OK) button action
-        builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+        builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 ArrayList<String> newTags = new ArrayList<>();
@@ -140,10 +142,10 @@ public class Popups {
             }
         });
 
-        builder.setNeutralButton("Add Tag", null);
+        builder.setNeutralButton(R.string.add_tag, null);
 
         // Set negative (Cancel) button action
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+        builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.dismiss();
@@ -190,11 +192,11 @@ public class Popups {
 
         // Build the AlertDialog
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle("Select a Number");
+        builder.setTitle(R.string.select_number);
         builder.setView(dialogView);
 
         // Set positive (OK) button action
-        builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+        builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 int num = numberPicker.getValue();
@@ -203,7 +205,7 @@ public class Popups {
         });
 
         // Set negative (Cancel) button action
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+        builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.dismiss();
@@ -230,7 +232,7 @@ public class Popups {
                         calendar.set(Calendar.MONTH, selectedMonth);
                         calendar.set(Calendar.DAY_OF_MONTH, selectedDay);
 
-                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
+                        SimpleDateFormat sdf = new SimpleDateFormat(Constants.DATE_FORMAT, Locale.getDefault());
                         String formattedDate = sdf.format(calendar.getTime());
 
                         if (callback != null) {
@@ -261,7 +263,7 @@ public class Popups {
         builder.setView(dialogView);
 
         // Set positive (OK) button action
-        builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+        builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 callback.onStringInput(input.getText().toString());
@@ -269,7 +271,7 @@ public class Popups {
         });
 
         // Set negative (Cancel) button action
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+        builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.dismiss();
@@ -289,12 +291,12 @@ public class Popups {
 
             // Build the AlertDialog
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle("Select list");
+            builder.setTitle(R.string.select_list);
             builder.setView(dialogView);
 
 
             // Set negative (Cancel) button action
-            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     dialog.dismiss();
@@ -322,13 +324,14 @@ public class Popups {
             });
 
             RecyclerView listsView = dialogView.findViewById(R.id.ListsView);
-            listsView.setLayoutManager(new GridLayoutManager(context, Constants.NUM_COLOMNS));
+            listsView.setLayoutManager(new GridLayoutManager(context,
+                    context.getResources().getInteger(R.integer.list_grid_columns)));
             listsView.setAdapter(adapter);
 
             // Show the dialog
             dialog.show();
         } else {
-            Toast.makeText(context, "No compatible Lists", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, R.string.no_compatible_lists, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -349,7 +352,7 @@ public class Popups {
                         calendar.set(Calendar.MONTH, selectedMonth);
                         calendar.set(Calendar.DAY_OF_MONTH, selectedDay);
 
-                        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.getDefault());
+                        SimpleDateFormat sdf = new SimpleDateFormat(Constants.DATE_FORMAT, Locale.getDefault());
                         String formattedDate = sdf.format(calendar.getTime());
 
                         if (callback != null) {

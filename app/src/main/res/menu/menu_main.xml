@@ -5,25 +5,25 @@
     <!-- Actions with icons will have orderInCategory 1 - 10 -->
     <!-- Const: MENU_ADD -->
     <item android:id="@+id/action_add"
-        android:title="Add"
+        android:title="@string/menu_add"
         android:icon="@android:drawable/ic_input_add"
         android:orderInCategory="1"
         app:showAsAction="ifRoom" />
     <!-- Const: MENU_DONE -->
     <item android:id="@+id/action_done"
-        android:title="Done"
+        android:title="@string/menu_done"
         android:icon="@drawable/check_24"
         android:orderInCategory="2"
         app:showAsAction="ifRoom" />
     <!-- Const: MENU_EDIT -->
     <item android:id="@+id/action_edit"
-        android:title="Edit"
+        android:title="@string/menu_edit"
         android:icon="@android:drawable/ic_menu_edit"
         android:orderInCategory="3"
         app:showAsAction="ifRoom" />
     <!-- Const: MENU_DELETE -->
     <item android:id="@+id/action_delete"
-        android:title="Delete"
+        android:title="@string/menu_delete"
         android:icon="@android:drawable/ic_menu_delete"
         android:orderInCategory="10"
         app:showAsAction="ifRoom" />
@@ -33,78 +33,78 @@
     <!-- Actions without icons will have orderInCategory 10 - 99 -->
     <!-- Const: MENU_SELECT_ALL -->
     <item android:id="@+id/action_select_all"
-        android:title="Select all"
+        android:title="@string/menu_select_all"
         android:orderInCategory="11"
         app:showAsAction="never" />
     <!-- Const: MENU_DESELECT_ALL -->
     <item android:id="@+id/action_deselect_all"
-        android:title="Deselect all"
+        android:title="@string/menu_deselect_all"
         android:orderInCategory="12"
         app:showAsAction="never" />
     <!-- Const: MENU_LOCK -->
     <item android:id="@+id/action_lock"
-        android:title="Lock position"
+        android:title="@string/menu_lock"
         android:orderInCategory="13"
         app:showAsAction="never" />
     <!-- Const: MENU_UNLOCK -->
     <item android:id="@+id/action_unlock"
-        android:title="Unlock position"
+        android:title="@string/menu_unlock"
         android:orderInCategory="14"
         app:showAsAction="never" />
     <!-- Const: MENU_MOVE_TO_FRONT -->
     <item android:id="@+id/action_move_to_front"
-        android:title="Move To front"
+        android:title="@string/menu_move_to_front"
         android:orderInCategory="20"
         app:showAsAction="never" />
     <!-- Const: MENU_MOVE_TO_BACK -->
     <item android:id="@+id/action_move_to_back"
-        android:title="Move To back"
+        android:title="@string/menu_move_to_back"
         android:orderInCategory="21"
         app:showAsAction="never" />
     <!-- Const: MENU_RANDOM_TO_FRONT -->
     <item android:id="@+id/action_random_to_front"
-        android:title="Random To front"
+        android:title="@string/menu_random_to_front"
         android:orderInCategory="22"
         app:showAsAction="never" />
     <!-- Const: MENU_RANDOM_TAG_TO_FRONT    -->
     <item android:id="@+id/action_random_tag_to_front"
-        android:title="Random to front by tag"
+        android:title="@string/menu_random_tag_to_front"
         android:orderInCategory="23"
         app:showAsAction="never" />
     <!-- Const: MENU_All_TAG_TO_FRONT    -->
     <item android:id="@+id/action_all_tag_to_front"
-        android:title="All to front by tag"
+        android:title="@string/menu_all_tag_to_front"
         android:orderInCategory="24"
         app:showAsAction="never" />
     <!-- Const: MENU_CALC_NEW_RELEASE_DATE    -->
     <item android:id="@+id/action_calc_new_release_date"
-        android:title="Calc new release date"
+        android:title="@string/menu_calc_new_release_date"
         android:orderInCategory="25"
         app:showAsAction="never" />
     <!-- Const: MENU_SHOW_RELEASE_TRACKER    -->
     <item android:id="@+id/action_show_release_tracker"
-        android:title="Book Release Tracker"
+        android:title="@string/menu_release_tracker"
         android:orderInCategory="26"
         app:showAsAction="never" />
     <!-- Const: MENU_RANDOMIZE -->
     <item android:id="@+id/action_randomize_list"
-        android:title="Randomize"
+        android:title="@string/menu_randomize"
         android:orderInCategory="30"
         app:showAsAction="never" />
 
     <!-- Const: MENU_ADD_TO_OTHER_LIST -->
     <item android:id="@+id/action_add_to_other_list"
-        android:title="Add to other list"
+        android:title="@string/menu_add_to_other_list"
         android:orderInCategory="97"
         app:showAsAction="never" />
     <!-- Const: MENU_CHANGE_LIST_NAME -->
     <item android:id="@+id/action_change_list_name"
-        android:title="Change list name"
+        android:title="@string/menu_change_list_name"
         android:orderInCategory="98"
         app:showAsAction="never" />
     <!-- Const: MENU_INFO -->
     <item android:id="@+id/action_info"
-        android:title="info"
+        android:title="@string/menu_info"
         android:orderInCategory="99"
         app:showAsAction="never" />
 
@@ -118,12 +118,12 @@
     <!-- Backup items go after Settings so the index constants above don't shift -->
     <!-- Const: MENU_EXPORT_BACKUP -->
     <item android:id="@+id/action_export_backup"
-        android:title="Export backup…"
+        android:title="@string/menu_export_backup"
         android:orderInCategory="101"
         app:showAsAction="never" />
     <!-- Const: MENU_RESTORE_BACKUP -->
     <item android:id="@+id/action_restore_backup"
-        android:title="Restore from backup…"
+        android:title="@string/menu_restore_backup"
         android:orderInCategory="102"
         app:showAsAction="never" />
 

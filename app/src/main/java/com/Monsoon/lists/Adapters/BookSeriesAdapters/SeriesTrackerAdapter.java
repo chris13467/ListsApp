@@ -18,10 +18,10 @@ import com.Monsoon.lists.Adapters.ParentAdapters.ListsViewHolder;
 import com.Monsoon.lists.ListItems.BookItem;
 import com.Monsoon.lists.Lists.BookList;
 import com.Monsoon.lists.R;
+import com.Monsoon.lists.util.Util;
 import com.Monsoon.lists.listeners.onListItemClickedListener;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 public class SeriesTrackerAdapter extends AbstractListAdapter<BookList, BookItem, SeriesTrackerAdapter.ViewHolder> {
     private int positionOffset;
@@ -53,8 +53,8 @@ public class SeriesTrackerAdapter extends AbstractListAdapter<BookList, BookItem
                         ContextCompat.getColor(itemView.getContext(), R.color.coming_eventually)));
             }
 
-            releaseDate.setText("Release Date: " +
-                    item.getReleaseDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
+            releaseDate.setText(itemView.getContext().getString(R.string.release_date_value,
+                    Util.getDateString(item.getReleaseDate())));
 
         }
 

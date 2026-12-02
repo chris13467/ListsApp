@@ -21,11 +21,7 @@
 
             <TextView
                 android:id="@+id/budget_date_range"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="16dp"
+                style="@style/ListRowText"
                 app:layout_constraintBottom_toTopOf="@id/income_total"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -33,11 +29,7 @@
 
             <TextView
                 android:id="@+id/income_total"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="16dp"
+                style="@style/ListRowText"
                 app:layout_constraintBottom_toTopOf="@id/expense_total"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -45,11 +37,7 @@
 
             <TextView
                 android:id="@+id/expense_total"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="16dp"
+                style="@style/ListRowText"
                 app:layout_constraintBottom_toTopOf="@id/budget_difference"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -57,11 +45,7 @@
 
             <TextView
                 android:id="@+id/budget_difference"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="16dp"
+                style="@style/ListRowText"
                 app:layout_constraintBottom_toTopOf="@id/amount_needed_for_next_period"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -69,11 +53,7 @@
 
             <TextView
                 android:id="@+id/amount_needed_for_next_period"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="16dp"
+                style="@style/ListRowText"
                 android:visibility="gone"
                 app:layout_constraintBottom_toTopOf="@id/left_over_funds"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -81,11 +61,7 @@
                 app:layout_constraintTop_toBottomOf="@id/budget_difference"  />
             <TextView
                 android:id="@+id/left_over_funds"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="16dp"
+                style="@style/ListRowText"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -96,13 +72,11 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/budget_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            style="@style/ListRecyclerView"
             app:layout_constraintTop_toBottomOf="@id/budget_header"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:padding="16dp">
+            app:layout_constraintBottom_toBottomOf="parent">
 
         </androidx.recyclerview.widget.RecyclerView>
 

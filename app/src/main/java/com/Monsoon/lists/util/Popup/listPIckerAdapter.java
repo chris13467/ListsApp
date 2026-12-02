@@ -56,7 +56,7 @@ public class listPIckerAdapter extends RecyclerView.Adapter <listPIckerAdapter.V
         }
 
         public void bind(ListType listType, Popups.PopupCallback listener){
-            textContent.setText(listType.label);
+            textContent.setText(listType.displayName);
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
