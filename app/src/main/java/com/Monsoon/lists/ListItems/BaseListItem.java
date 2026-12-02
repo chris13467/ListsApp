@@ -1,8 +1,10 @@
 package com.Monsoon.lists.ListItems;
 
+import com.Monsoon.lists.data.Repairable;
+
 import java.io.Serializable;
 
-public class BaseListItem implements Serializable {
+public class BaseListItem implements Serializable, Repairable {
     protected String contents_;
     protected boolean selected_;
     protected boolean clickable;
@@ -40,5 +42,11 @@ public class BaseListItem implements Serializable {
     }
     public boolean isClickable() {
         return clickable;
+    }
+
+    /** Called after loading from the database or a backup; see baseList.afterLoad(). */
+    @Override
+    public void afterLoad() {
+        if (contents_ == null) contents_ = "";
     }
 }

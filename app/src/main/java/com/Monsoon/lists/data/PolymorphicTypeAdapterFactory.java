@@ -1,4 +1,4 @@
-package com.Monsoon.lists.backup;
+package com.Monsoon.lists.data;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -19,7 +19,7 @@ import java.util.Map;
  * pick the right subclass when reading. Unknown tags read as {@code fallback} so an unexpected
  * entry doesn't stop the rest of the backup loading.
  */
-final class PolymorphicTypeAdapterFactory<B> implements TypeAdapterFactory {
+public final class PolymorphicTypeAdapterFactory<B> implements TypeAdapterFactory {
     static final String TYPE_FIELD = "_type";
 
     private final Class<B> baseType;
@@ -27,12 +27,12 @@ final class PolymorphicTypeAdapterFactory<B> implements TypeAdapterFactory {
     private final Map<String, Class<? extends B>> tagToClass = new LinkedHashMap<>();
     private final Map<Class<?>, String> classToTag = new LinkedHashMap<>();
 
-    PolymorphicTypeAdapterFactory(Class<B> baseType, Class<? extends B> fallback) {
+    public PolymorphicTypeAdapterFactory(Class<B> baseType, Class<? extends B> fallback) {
         this.baseType = baseType;
         this.fallback = fallback;
     }
 
-    PolymorphicTypeAdapterFactory<B> register(String tag, Class<? extends B> type) {
+    public PolymorphicTypeAdapterFactory<B> register(String tag, Class<? extends B> type) {
         if (tagToClass.containsKey(tag) || classToTag.containsKey(type)) {
             throw new IllegalArgumentException("Duplicate backup type: " + tag + " / " + type);
         }
@@ -42,7 +42,7 @@ final class PolymorphicTypeAdapterFactory<B> implements TypeAdapterFactory {
     }
 
     /** The tag a class is written with, or null when it (and its parents) aren't registered. */
-    String tagFor(Class<?> type) {
+    public String tagFor(Class<?> type) {
         for (Class<?> c = type; c != null; c = c.getSuperclass()) {
             String tag = classToTag.get(c);
             if (tag != null) return tag;

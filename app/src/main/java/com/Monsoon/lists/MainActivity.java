@@ -14,6 +14,9 @@ import com.Monsoon.lists.Lists.BookSeriesList;
 import com.Monsoon.lists.Lists.ListOfLists;
 import com.Monsoon.lists.backup.BackupSerializer;
 import com.Monsoon.lists.backup.BackupStorage;
+import com.Monsoon.lists.data.ListsCodec;
+import com.Monsoon.lists.data.ListsRepository;
+import com.Monsoon.lists.data.db.UnreadableListEntity;
 import com.Monsoon.lists.enums.MenuState;
 import com.Monsoon.lists.listeners.MainActivityCallback;
 import com.Monsoon.lists.listeners.OnMenuItemPressed;
@@ -43,11 +46,8 @@ import android.window.OnBackInvokedDispatcher;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.Serializable;
 import java.util.Objects;
 
 //TODO: make dimentions based on screen size
@@ -67,10 +67,9 @@ private OnMenuItemPressed menuListener;
 
 private Popups popups;
 
-private static final String TAG = "MainActivity";
+private ListsRepository repository;
 
-// True after a failed load, so the empty data the app started with doesn't overwrite good backups.
-private boolean autoBackupPaused = false;
+private static final String TAG = "MainActivity";
 
 private final ActivityResultLauncher<String> exportBackupLauncher =
         registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), this::onExportTargetChosen);
@@ -83,39 +82,49 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         SharedPreferences prefs = getSharedPreferences(Constants.SHARED_PREFRENCES, Context.MODE_PRIVATE);
-//TODO: make saving and loading list data work
+        repository = new ListsRepository(this);
 
-        if (prefs.getBoolean(Constants.FIRST_OPEN, true)){
-            prefs.edit().putBoolean(Constants.FIRST_OPEN, false).apply();
-            settings = new Settings();
-            SaveData(settings, Constants.SETTINGS_FILE_NAME);
-            lists = ListOfLists.getListFirstOnFirstLoad(settings);
-            SaveData(lists, Constants.LIST_FILE_NAME);
-        } else {
+        // Shown once the UI is up when something couldn't be loaded.
+        String problemMessage = null;
+
+        if (repository.hasData()) {
+            ListsCodec.Loaded loaded = repository.load();
+            settings = loaded.settings;
+            lists = loaded.lists;
+            if (!loaded.unreadable.isEmpty()) {
+                StringBuilder names = new StringBuilder();
+                for (UnreadableListEntity bad : loaded.unreadable) {
+                    names.append("\n• ").append(bad.name.isEmpty() ? "(no name)" : bad.name);
+                }
+                problemMessage = loaded.unreadable.size() + " list(s) couldn't be loaded and were set aside, unchanged, so they aren't lost:"
+                        + names + "\n\nThe rest of your lists loaded normally.";
+            } else if (loaded.settingsReset) {
+                problemMessage = "Your settings couldn't be loaded and were reset. Your lists are fine.";
+            }
+        } else if (!prefs.getBoolean(Constants.FIRST_OPEN, true)) {
+            // First run with the database: bring the data over from the old Lists.dat/Settings.dat.
+            // The old files are left in place as a fallback and are no longer written.
             settings = (Settings) TryLoadData(Constants.SETTINGS_FILE_NAME);
             lists = (ListOfLists) TryLoadData(Constants.LIST_FILE_NAME);
-        }
-
-        // If the saved data couldn't be read, keep the unreadable files aside and start empty
-        // instead of crashing, then offer to restore from a backup (shown once the UI is up).
-        boolean loadFailed = false;
-        if (settings == null) {
-            SetAsideUnreadableFile(Constants.SETTINGS_FILE_NAME);
+            if (settings == null) {
+                SetAsideUnreadableFile(Constants.SETTINGS_FILE_NAME);
+                settings = new Settings();
+            }
+            if (lists == null) {
+                // Keep the unreadable file aside, start empty instead of crashing, offer a restore.
+                SetAsideUnreadableFile(Constants.LIST_FILE_NAME);
+                lists = ListOfLists.getListFirstOnFirstLoad(settings);
+                problemMessage = "Your saved lists couldn't be read, so the app started empty. The old file was kept.";
+            } else {
+                lists.relinkAfterRestore(settings);
+            }
+            repository.saveNow(lists, settings);
+        } else {
             settings = new Settings();
-            SaveData(settings, Constants.SETTINGS_FILE_NAME);
-            loadFailed = true;
-        }
-        if (lists == null) {
-            SetAsideUnreadableFile(Constants.LIST_FILE_NAME);
             lists = ListOfLists.getListFirstOnFirstLoad(settings);
-            SaveData(lists, Constants.LIST_FILE_NAME);
-            loadFailed = true;
+            repository.saveNow(lists, settings);
         }
-
-        // Back up what was loaded straight away, so data from before this version is protected.
-        // Skipped after a failed load so an empty list doesn't replace the last good backup.
-        autoBackupPaused = loadFailed;
-        BackupDataToSharedStorage();
+        prefs.edit().putBoolean(Constants.FIRST_OPEN, false).apply();
 
 
         menuState = MenuState.LIST_OF_LISTS_NORMAL;
@@ -131,7 +140,7 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
 
         popups = new Popups(this, getLayoutInflater());
 
-        if (loadFailed) ShowLoadFailedDialog();
+        if (problemMessage != null) ShowLoadProblemDialog(problemMessage);
     }
 
     @NonNull
@@ -675,14 +684,12 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
     @Override
     public void OnListChange(){
         lists.moveCurrentListToFront();
-        SaveData(lists, Constants.LIST_FILE_NAME);
-        BackupDataToSharedStorage();
+        repository.saveAsync(lists, settings);
     }
 
     @Override
     public void OnSettingsChanged(){
-        SaveData(settings, Constants.SETTINGS_FILE_NAME);
-        BackupDataToSharedStorage();
+        repository.saveAsync(lists, settings);
     }
 
     @Override
@@ -727,19 +734,6 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
         }
     }
 
-    private void SaveData(Serializable s, String fileName){
-        try {
-            FileOutputStream fos = openFileOutput(fileName, Context.MODE_PRIVATE);
-            ObjectOutputStream oos = new ObjectOutputStream(fos);
-            oos.writeObject(s);
-            oos.flush();
-            oos.close();
-            fos.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     /** Like LoadData, but returns null instead of crashing when the file can't be read. */
     private Object TryLoadData(String fileName){
         try {
@@ -758,7 +752,7 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
         if (!file.renameTo(aside)) Log.e(TAG, "Couldn't set aside " + fileName);
     }
 
-    //region Backups in shared storage (Documents/ListsApp)
+    //region Backups in shared storage (only when picked from the menu)
 
     private String BuildBackupJson(){
         int versionCode = 0;
@@ -769,17 +763,6 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
             versionName = info.versionName;
         } catch (PackageManager.NameNotFoundException ignored) {}
         return BackupSerializer.toJson(lists, settings, versionCode, versionName);
-    }
-
-    /** Writes Documents/ListsApp/lists_backup.json (and today's copy) in the background. */
-    private void BackupDataToSharedStorage(){
-        if (autoBackupPaused) return;
-        try {
-            BackupStorage.writeAutoBackupAsync(this, BuildBackupJson());
-        } catch (RuntimeException e) {
-            // A backup problem must never stop the app from saving or running.
-            Log.e(TAG, "Couldn't build backup", e);
-        }
     }
 
     private void onExportTargetChosen(Uri uri){
@@ -835,21 +818,18 @@ private final ActivityResultLauncher<String[]> restoreBackupLauncher =
                     .show();
             return;
         }
-        autoBackupPaused = false;
         settings = backup.settings;
         lists = backup.lists;
-        SaveData(settings, Constants.SETTINGS_FILE_NAME);
-        SaveData(lists, Constants.LIST_FILE_NAME);
-        BackupDataToSharedStorage();
+        repository.saveNow(lists, settings);
         Toast.makeText(this, "Backup restored", Toast.LENGTH_SHORT).show();
         recreate();
     }
 
-    private void ShowLoadFailedDialog(){
+    private void ShowLoadProblemDialog(String message){
         new AlertDialog.Builder(this)
-                .setTitle("Couldn't load your lists")
-                .setMessage("Your saved lists couldn't be read, so the app started empty. The old file was kept.\n\n"
-                        + "You can restore from a backup in " + BackupStorage.FOLDER + ".")
+                .setTitle("Couldn't load everything")
+                .setMessage(message + "\n\n"
+                        + "If you exported a backup, you can restore it now.")
                 .setNegativeButton("Not now", null)
                 .setPositiveButton("Restore", (d, w) ->
                         restoreBackupLauncher.launch(new String[]{"application/json", "application/octet-stream", "text/plain"}))

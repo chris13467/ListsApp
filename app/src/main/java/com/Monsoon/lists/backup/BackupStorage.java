@@ -8,7 +8,6 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -18,61 +17,19 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Reads and writes JSON backups in shared storage, in Documents/ListsApp/ on the phone.
- *
- * Files written there (no storage permission is needed for files the app creates itself):
- *  - lists_backup.json: rewritten after every save.
- *  - lists_backup_YYYY-MM-DD.json: one per day, the last {@link #DAILY_COPIES_TO_KEEP} kept, so a
- *    bad save can't overwrite every good copy.
- *  - lists_before_restore_*.json: what the app held just before a restore replaced it.
- *
- * After a reinstall Android no longer lets the app see files it wrote before, so restoring always
- * goes through the system file picker, which can open any of them.
+ * Reads and writes JSON backups in shared storage. Backups are only made when the user picks
+ * Export backup (they choose where, through the system file picker) or right before a restore,
+ * which saves the data it's about to replace to Documents/ListsApp/lists_before_restore_*.json.
+ * No storage permission is needed for either.
  */
 public final class BackupStorage {
-    private static final String TAG = "BackupStorage";
 
     public static final String FOLDER = Environment.DIRECTORY_DOCUMENTS + "/ListsApp/";
-    public static final String LATEST_FILE = "lists_backup.json";
-    private static final String DAILY_PREFIX = "lists_backup_";
-    private static final int DAILY_COPIES_TO_KEEP = 7;
     private static final String MIME = "application/json";
 
-    private static final ExecutorService writer = Executors.newSingleThreadExecutor();
-    private static final AtomicReference<String> pending = new AtomicReference<>();
-
     private BackupStorage() {}
-
-    /**
-     * Writes the automatic backup on a background thread. Calls that arrive while a write is
-     * running are merged, so only the newest data gets written.
-     */
-    public static void writeAutoBackupAsync(Context context, String json) {
-        final Context app = context.getApplicationContext();
-        if (pending.getAndSet(json) != null) return; // A write is already queued; it will pick this up.
-        writer.execute(() -> {
-            String latest = pending.getAndSet(null);
-            if (latest == null) return;
-            try {
-                writeAutoBackup(app, latest);
-            } catch (IOException | RuntimeException e) {
-                Log.e(TAG, "Automatic backup failed", e);
-            }
-        });
-    }
-
-    static void writeAutoBackup(Context context, String json) throws IOException {
-        writeToFolder(context, LATEST_FILE, json);
-        writeToFolder(context, DAILY_PREFIX + LocalDate.now() + ".json", json);
-        pruneDailyCopies(context);
-    }
 
     /** Saves a copy of the current data before a restore replaces it. Runs on the calling thread. */
     public static String writeBeforeRestoreCopy(Context context, String json) throws IOException {
@@ -83,7 +40,7 @@ public final class BackupStorage {
     }
 
     public static String suggestedExportName() {
-        return DAILY_PREFIX + LocalDate.now() + ".json";
+        return "lists_backup_" + LocalDate.now() + ".json";
     }
 
     public static void writeToUri(Context context, Uri uri, String json) throws IOException {
@@ -133,27 +90,5 @@ public final class BackupStorage {
             }
         }
         return null;
-    }
-
-    private static void pruneDailyCopies(Context context) {
-        ContentResolver resolver = context.getContentResolver();
-        String selection = MediaStore.MediaColumns.RELATIVE_PATH + "=? AND "
-                + MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?";
-        List<Uri> daily = new ArrayList<>();
-        try (Cursor c = resolver.query(collection(),
-                new String[]{MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME},
-                selection, new String[]{FOLDER, DAILY_PREFIX + "____-__-__.json"},
-                MediaStore.MediaColumns.DISPLAY_NAME + " DESC")) {
-            while (c != null && c.moveToNext()) {
-                daily.add(ContentUris.withAppendedId(collection(), c.getLong(0)));
-            }
-        }
-        for (int i = DAILY_COPIES_TO_KEEP; i < daily.size(); i++) {
-            try {
-                resolver.delete(daily.get(i), null, null);
-            } catch (RuntimeException e) {
-                Log.w(TAG, "Couldn't remove old backup " + daily.get(i), e);
-            }
-        }
     }
 }
