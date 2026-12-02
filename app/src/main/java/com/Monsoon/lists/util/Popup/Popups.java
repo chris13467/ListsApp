@@ -71,7 +71,8 @@ public class Popups {
 
         // Initialize the NumberPicker from the custom layout
         RecyclerView listSelector = dialogView.findViewById(R.id.list_selector_list);
-        listSelector.setLayoutManager(new GridLayoutManager(context, 2));
+        listSelector.setLayoutManager(new GridLayoutManager(context,
+                context.getResources().getInteger(R.integer.list_type_picker_columns)));
 
         // Build the AlertDialog
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
@@ -108,7 +109,8 @@ public class Popups {
         // Initialize the NumberPicker from the custom layout
         EditText addTagEditText = dialogView.findViewById(R.id.add_tag_edit_text);
         RecyclerView listSelector = dialogView.findViewById(R.id.list_selector_list);
-        listSelector.setLayoutManager(new GridLayoutManager(context, 3));
+        listSelector.setLayoutManager(new GridLayoutManager(context,
+                context.getResources().getInteger(R.integer.tag_picker_columns)));
 
 
         // Build the AlertDialog
@@ -322,7 +324,8 @@ public class Popups {
             });
 
             RecyclerView listsView = dialogView.findViewById(R.id.ListsView);
-            listsView.setLayoutManager(new GridLayoutManager(context, Constants.NUM_COLOMNS));
+            listsView.setLayoutManager(new GridLayoutManager(context,
+                    context.getResources().getInteger(R.integer.list_grid_columns)));
             listsView.setAdapter(adapter);
 
             // Show the dialog

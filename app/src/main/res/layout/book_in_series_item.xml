@@ -18,21 +18,21 @@
 
         <TextView
             android:id="@+id/book_number_view"
-            android:layout_width="50dp"
+            android:layout_width="@dimen/item_number_width"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="8dp"/>
+            android:layout_marginStart="@dimen/spacing_small"
+            android:layout_marginEnd="@dimen/spacing_small"
+            android:layout_marginBottom="@dimen/spacing_small"/>
 
         <TextView
             android:id="@+id/book_item_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="8dp"
-            android:textSize="8pt"/>
+            android:layout_marginStart="@dimen/spacing_small"
+            android:layout_marginEnd="@dimen/spacing_small"
+            android:layout_marginBottom="@dimen/spacing_small"
+            android:textSize="@dimen/text_size_item"/>
 
     </LinearLayout>
 
@@ -62,7 +62,7 @@
     <View
         android:id="@+id/divider"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/divider_height"
         android:background="#1A646464"
         app:layout_constraintTop_toBottomOf="@id/release_date_text_view"
         app:layout_constraintBottom_toBottomOf="parent"

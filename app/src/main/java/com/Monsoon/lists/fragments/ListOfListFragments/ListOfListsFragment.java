@@ -60,7 +60,8 @@ public class ListOfListsFragment extends AbstractListFragment<ListOfListsFragmen
         });
 
         binding.ListsView.setAdapter(adapter);
-        binding.ListsView.setLayoutManager(new GridLayoutManager(getContext(), Constants.NUM_COLOMNS));
+        binding.ListsView.setLayoutManager(new GridLayoutManager(getContext(),
+                getResources().getInteger(R.integer.list_grid_columns)));
     }
 
     @Override

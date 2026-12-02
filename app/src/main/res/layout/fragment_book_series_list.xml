@@ -25,8 +25,8 @@
                 android:id="@+id/book_series_item_content_input"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
+                android:layout_marginStart="@dimen/spacing_xlarge"
+                android:layout_marginEnd="@dimen/spacing_xlarge"
                 android:autofillHints="NONE"
                 android:inputType="text"
                 android:hint="@string/enter_series_name"
@@ -46,7 +46,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:padding="16dp">
+            android:padding="@dimen/spacing_large">
 
         </androidx.recyclerview.widget.RecyclerView>
 

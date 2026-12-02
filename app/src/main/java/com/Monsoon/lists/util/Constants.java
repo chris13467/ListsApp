@@ -38,8 +38,6 @@ public class Constants {
     public static final String LIST_FILE_NAME = "Lists.dat";
     public static final String SETTINGS_FILE_NAME = "Settings.dat";
 
-    public static final int NUM_COLOMNS = 3;
-
     public static final int NO_MEAL_DAY_FOUND = -5;
 
     public static final String FIRST_OPEN = "isFirstOpen";

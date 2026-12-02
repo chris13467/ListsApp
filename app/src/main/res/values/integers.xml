@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grid column counts -->
+    <integer name="list_grid_columns">3</integer>
+    <integer name="list_type_picker_columns">2</integer>
+    <integer name="tag_picker_columns">3</integer>
+</resources>
