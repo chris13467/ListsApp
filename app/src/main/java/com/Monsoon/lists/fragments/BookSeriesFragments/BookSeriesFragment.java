@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 
 import com.Monsoon.lists.Adapters.BookSeriesAdapters.BooksInSeriesAdapter;
 import com.Monsoon.lists.util.Constants;
+import com.Monsoon.lists.util.Util;
 import com.Monsoon.lists.ListItems.BookItem;
 import com.Monsoon.lists.ListItems.BookSeriesItem;
 import com.Monsoon.lists.ListItems.ListOfListsWrapper;
@@ -162,7 +163,7 @@ public class BookSeriesFragment extends AbstractListFragment<FragmentBookSeriesB
         // set book release date to data picker date
         String releaseDate = binding.bookReleaseDatePicker.getText().toString();
         if (!releaseDate.isEmpty()){
-            book.setReleaseDate(LocalDate.parse(releaseDate, DateTimeFormatter.ofPattern("MM/dd/yyyy")));
+            book.setReleaseDate(LocalDate.parse(releaseDate, DateTimeFormatter.ofPattern(Constants.DATE_FORMAT)));
         }
         // if upcoming put upcoming in front of name
         book.setUpcoming(binding.isUpcoming.isChecked());
@@ -202,7 +203,7 @@ public class BookSeriesFragment extends AbstractListFragment<FragmentBookSeriesB
         binding.isUpcoming.setChecked(editItem.isUpcoming());
         if (editItem.getReleaseDate() != null)
             binding.bookReleaseDatePicker.setText(editItem.getReleaseDate()
-                    .format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
+                    .format(DateTimeFormatter.ofPattern(Constants.DATE_FORMAT)));
     }
 
     @Override
@@ -231,11 +232,13 @@ public class BookSeriesFragment extends AbstractListFragment<FragmentBookSeriesB
                     public void onListSelected(ListOfListsWrapper list) {
                         switch (list.getList().getListType()){
                             case Constants.BOOK:
-                                StringBuilder sb = new StringBuilder(editItem.getSeriesTitle());
-                                sb.append(" book ").append(editItem.getPosition() + 1);
-                                if (!editItem.getContents().isBlank()) sb.append(": ")
-                                        .append(editItem.getContents());
-                                BookItem book = new BookItem(sb.toString(), editItem.getTags());
+                                String bookName = editItem.getContents().isBlank()
+                                        ? getString(R.string.series_book_name,
+                                                editItem.getSeriesTitle(), editItem.getPosition() + 1)
+                                        : getString(R.string.series_book_name_with_title,
+                                                editItem.getSeriesTitle(), editItem.getPosition() + 1,
+                                                editItem.getContents());
+                                BookItem book = new BookItem(bookName, editItem.getTags());
                                 if (list.getList() instanceof BookList){
                                     ((BookList)list.getList()).addItem(book, 1);
                                 }
@@ -303,13 +306,9 @@ public class BookSeriesFragment extends AbstractListFragment<FragmentBookSeriesB
     }
 
     protected void loadDataOnViews(){
-        StringBuilder sb = new StringBuilder("Author: ");
-        sb.append(item.getAuthor());
-        binding.seriesAuthorTextView.setText(sb.toString());
-        sb = new StringBuilder("(");
-        sb.append(item.getNumberOfReadBooks()).append("/").append(item.getNumberOfReleasedBooks())
-                .append(")");
-        binding.numBooksTextView.setText(sb.toString());
+        binding.seriesAuthorTextView.setText(getString(R.string.author_value, item.getAuthor()));
+        binding.numBooksTextView.setText(getString(R.string.books_read_count,
+                item.getNumberOfReadBooks(), item.getNumberOfReleasedBooks()));
         if (item.getNumberOfReadBooks() == item.getNumberOfReleasedBooks() && item.hasUpcomingBook())
             binding.diamondIcon.setImageTintList(ColorStateList.valueOf(
                     ContextCompat.getColor(requireContext(), R.color.read_with_upcoming)));
@@ -325,17 +324,15 @@ public class BookSeriesFragment extends AbstractListFragment<FragmentBookSeriesB
         if (item.hasUpcomingBook()){
             if (item.getNextUpcomingBook().getReleaseDate() != null) {
                 binding.nextUpcomingReleaseTextView.setVisibility(View.VISIBLE);
-                sb = new StringBuilder("Next upcoming book released on ");
-                sb.append(item.getNextUpcomingBook().getReleaseDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
-                binding.nextUpcomingReleaseTextView.setText(sb.toString());
+                binding.nextUpcomingReleaseTextView.setText(getString(R.string.next_upcoming_release,
+                        Util.getDateString(item.getNextUpcomingBook().getReleaseDate())));
             }
             binding.upcomingSectionBooks.setVisibility(View.VISIBLE);
         }
         else if (item.getEstimatedNewReleaseDate() != null){
             binding.nextUpcomingReleaseTextView.setVisibility(View.VISIBLE);
-            sb = new StringBuilder("Next Upcoming book estimated to release on ");
-            sb.append(item.getEstimatedNewReleaseDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
-            binding.nextUpcomingReleaseTextView.setText(sb.toString());
+            binding.nextUpcomingReleaseTextView.setText(getString(R.string.next_estimated_release,
+                    Util.getDateString(item.getEstimatedNewReleaseDate())));
         }
         else {
             binding.nextUpcomingReleaseTextView.setVisibility(View.GONE);
@@ -372,7 +369,7 @@ public class BookSeriesFragment extends AbstractListFragment<FragmentBookSeriesB
     @Override
     public void OnChangeTitle() {
         if (mainActivityCallback.getMenuState() == MenuState.BOOK_SERIES_NORMAL){
-            mainActivityCallback.getPopupGenerator().showTextInputDialog("Enter Book Series Title", "Enter Title", new Popups.PopupCallback() {
+            mainActivityCallback.getPopupGenerator().showTextInputDialog(getString(R.string.enter_book_series_title), getString(R.string.enter_title), new Popups.PopupCallback() {
                 @Override
                 public void onStringInput(String s) {
                     list.getCurrentItem().setContents(s);
@@ -383,7 +380,7 @@ public class BookSeriesFragment extends AbstractListFragment<FragmentBookSeriesB
                 }
             });
         } else if (mainActivityCallback.getMenuState() == MenuState.BOOK_SERIES_SELECT_MODE){
-            mainActivityCallback.getPopupGenerator().showTextInputDialog("Enter Book Title", "Enter Title", new Popups.PopupCallback() {
+            mainActivityCallback.getPopupGenerator().showTextInputDialog(getString(R.string.enter_book_title_dialog), getString(R.string.enter_title), new Popups.PopupCallback() {
                 @Override
                 public void onStringInput(String s) {
                     BookItem book = list.getCurrentItem().getSelected();

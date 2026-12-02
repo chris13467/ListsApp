@@ -30,7 +30,7 @@
                 android:id="@+id/list_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="test"
+                tools:text="Book"
                 android:layout_gravity="center"
                 android:gravity="center"/>
 

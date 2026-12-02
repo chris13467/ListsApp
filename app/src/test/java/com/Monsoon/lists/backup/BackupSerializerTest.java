@@ -162,6 +162,7 @@ public class BackupSerializerTest {
             fail();
         } catch (BackupSerializer.BackupFormatException e) {
             assertTrue(e.getMessage().contains("newer version"));
+            assertEquals(BackupSerializer.BackupFormatException.Reason.TOO_NEW, e.reason);
         }
     }
 
@@ -173,6 +174,7 @@ public class BackupSerializerTest {
                 fail("accepted: " + bad);
             } catch (BackupSerializer.BackupFormatException expected) {
                 assertFalse(expected.getMessage().isEmpty());
+                assertNotNull(expected.reason);
             }
         }
     }

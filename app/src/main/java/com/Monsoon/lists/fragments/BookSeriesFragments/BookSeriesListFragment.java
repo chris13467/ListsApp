@@ -146,7 +146,7 @@ public class BookSeriesListFragment extends AbstractListFragment<FragmentBookSer
         if (mainActivityCallback.getMenuState() == MenuState.BOOK_SERIES_LIST_NORMAL){
             super.OnChangeTitle();
         } else if (mainActivityCallback.getMenuState() == MenuState.BOOK_SERIES_LIST_SELECT_MODE){
-            mainActivityCallback.getPopupGenerator().showTextInputDialog("Enter Book Series Title", "Enter Title", new Popups.PopupCallback() {
+            mainActivityCallback.getPopupGenerator().showTextInputDialog(getString(R.string.enter_book_series_title), getString(R.string.enter_title), new Popups.PopupCallback() {
                 @Override
                 public void onStringInput(String s) {
                     list.getSelected().setContents(s);

@@ -43,7 +43,7 @@
         android:layout_height="wrap_content"
         android:src="@android:drawable/ic_menu_revert"
         android:background="@color/clear"
-        android:text="Read"
+        android:text="@string/read"
         app:layout_constraintTop_toTopOf="@id/book_list_item_linear_layout"
         app:layout_constraintStart_toEndOf="@id/book_list_item_linear_layout"
         app:layout_constraintEnd_toEndOf="parent"

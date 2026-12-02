@@ -34,6 +34,7 @@ import com.Monsoon.lists.listeners.MainActivityCallback;
 import com.Monsoon.lists.listeners.OnMenuItemPressed;
 import com.Monsoon.lists.util.Popup.Popups;
 import com.Monsoon.lists.util.Tags;
+import com.Monsoon.lists.R;
 import com.Monsoon.lists.util.Util;
 
 import java.util.ArrayList;
@@ -222,7 +223,7 @@ abstract public class AbstractListFragment<B, L extends baseList, I extends Base
     }
 
     protected void setTagText(Tags tags){
-        String tagText = Util.getTagsString(tags, true);
+        String tagText = Util.getTagsString(requireContext(), tags, true);
         SpannableString spannableString = new SpannableString(tagText);
 
         ClickableSpan clickableSpan = new ClickableSpan() {
@@ -249,8 +250,9 @@ abstract public class AbstractListFragment<B, L extends baseList, I extends Base
             }
         };
 
-        int startIndex = tagText.indexOf(Constants.ADD_TAG);
-        int endIndex = startIndex + Constants.ADD_TAG.length();
+        String addTagText = getString(R.string.add_new_tag);
+        int startIndex = tagText.lastIndexOf(addTagText);
+        int endIndex = startIndex + addTagText.length();
 
         spannableString.setSpan(clickableSpan, startIndex, endIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
@@ -278,7 +280,7 @@ abstract public class AbstractListFragment<B, L extends baseList, I extends Base
 
     protected void setListTitle(){
         if (!(this instanceof ListOfListsFragment)) {
-            mainActivityCallback.getPopupGenerator().showTextInputDialog("Enter List Title", "Enter Title", new Popups.PopupCallback() {
+            mainActivityCallback.getPopupGenerator().showTextInputDialog(getString(R.string.enter_list_title), getString(R.string.enter_title), new Popups.PopupCallback() {
                 @Override
                 public void onStringInput(String s) {
                     list.setName_(s);

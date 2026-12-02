@@ -86,7 +86,7 @@ public class ListOfListsFragment extends AbstractListFragment<ListOfListsFragmen
 
             @Override
             public void onListTypeSelected(ListType listType) {
-                list.CreateList(listType.label, listType.label);
+                list.CreateList(listType.label, getString(listType.displayName));
                 mainActivityCallback.assignIds();
                 mainActivityCallback.onMenuContextChanged(MenuState.LIST_OF_LISTS_NORMAL);
                 mainActivityCallback.OnListChange();

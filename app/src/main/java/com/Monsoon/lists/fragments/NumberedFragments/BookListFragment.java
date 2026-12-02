@@ -237,7 +237,7 @@ public class BookListFragment extends AbstractListFragment<FragmentBookListBindi
                     public void onTagsSelected(ArrayList<String> newTags) {
                         BookItem item = (BookItem) list.getRandomItem(newTags.get(0));
                         if (item == null)
-                            Toast.makeText(requireContext(), "No Books with this tag!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), R.string.no_books_with_tag, Toast.LENGTH_SHORT).show();
                         else if (!item.isLocked() && frontIndex < list.getList().size()){
                             adapter.onItemMove(item.getPosition(), frontIndex);
                             list.reassignPositions();

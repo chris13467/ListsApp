@@ -41,4 +41,183 @@
     <string name="select_release_date">Select Release date (optional)</string>
     <string name="is_this_an_upcoming_book">Is this an upcoming book?</string>
     <string name="release_date">Release Date:</string>
+
+    <!-- Common dialog buttons -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="restore">Restore</string>
+    <string name="not_now">Not now</string>
+
+    <!-- List types, shown in the "Add list" picker and used as the new list's default name.
+         The type keys saved with each list stay in Constants and must not be translated. -->
+    <string name="list_type_numbered">Numbered</string>
+    <string name="list_type_book">Book</string>
+    <string name="list_type_book_series">Book Series</string>
+    <string name="list_type_expense">Expense List</string>
+
+    <!-- Frequencies -->
+    <string name="frequency_required">Frequency (Required)</string>
+    <string name="frequency_once">Once</string>
+    <string name="frequency_daily">Daily</string>
+    <string name="frequency_every_other_day">Every other day</string>
+    <string name="frequency_weekly">Weekly</string>
+    <string name="frequency_bi_weekly">Bi-weekly</string>
+    <string name="frequency_monthly">Monthly</string>
+    <string name="frequency_bi_monthly">Bi-monthly</string>
+    <string name="frequency_annually">Annually</string>
+
+    <!-- Days of the week -->
+    <string name="day_sunday">Sunday</string>
+    <string name="day_monday">Monday</string>
+    <string name="day_tuesday">Tuesday</string>
+    <string name="day_wednesday">Wednesday</string>
+    <string name="day_thursday">Thursday</string>
+    <string name="day_friday">Friday</string>
+    <string name="day_saturday">Saturday</string>
+
+    <!-- Ordinal day numbers, e.g. "1st" -->
+    <string name="ordinal_st">%1$dst</string>
+    <string name="ordinal_nd">%1$dnd</string>
+    <string name="ordinal_rd">%1$drd</string>
+    <string name="ordinal_th">%1$dth</string>
+
+    <!-- Tags -->
+    <string name="tags_prefix">"Tags: "</string>
+    <string name="add_new_tag">add new tag</string>
+    <string name="select_tags_to_add">Selected tags to add</string>
+    <string name="add_tag">Add Tag</string>
+    <string name="enter_new_tag">Enter new tag here</string>
+    <string name="no_books_with_tag">No Books with this tag!</string>
+
+    <!-- Popups -->
+    <string name="select_list_type">Select a list Type</string>
+    <string name="select_number">Select a Number</string>
+    <string name="select_list">Select list</string>
+    <string name="no_compatible_lists">No compatible Lists</string>
+    <string name="enter_title">Enter Title</string>
+    <string name="enter_list_title">Enter List Title</string>
+    <string name="enter_book_series_title">Enter Book Series Title</string>
+    <string name="enter_book_title_dialog">Enter Book Title</string>
+
+    <!-- Menu -->
+    <string name="menu_add">Add</string>
+    <string name="menu_done">Done</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_delete">Delete</string>
+    <string name="menu_select_all">Select all</string>
+    <string name="menu_deselect_all">Deselect all</string>
+    <string name="menu_lock">Lock position</string>
+    <string name="menu_unlock">Unlock position</string>
+    <string name="menu_move_to_front">Move To front</string>
+    <string name="menu_move_to_back">Move To back</string>
+    <string name="menu_random_to_front">Random To front</string>
+    <string name="menu_random_tag_to_front">Random to front by tag</string>
+    <string name="menu_all_tag_to_front">All to front by tag</string>
+    <string name="menu_calc_new_release_date">Calc new release date</string>
+    <string name="menu_release_tracker">Book Release Tracker</string>
+    <string name="menu_randomize">Randomize</string>
+    <string name="menu_add_to_other_list">Add to other list</string>
+    <string name="menu_change_list_name">Change list name</string>
+    <string name="menu_change_book_series_name">Change book series name</string>
+    <string name="menu_change_book_name">Change book name</string>
+    <string name="menu_info">info</string>
+    <string name="menu_export_backup">Export backup…</string>
+    <string name="menu_restore_backup">Restore from backup…</string>
+
+    <!-- Books and book series -->
+    <string name="series_book_name">%1$s book %2$d</string>
+    <string name="series_book_name_with_title">%1$s book %2$d: %3$s</string>
+    <string name="release_date_value">Release Date: %1$s</string>
+    <string name="unknown">Unknown</string>
+    <string name="action_release">Release</string>
+    <!-- The spaces pad the button so Read and Unread take up the same width. -->
+    <string name="action_read">" Read  "</string>
+    <string name="action_unread">"Unread "</string>
+    <string name="read">Read</string>
+    <string name="lock_icon_description">lock icon</string>
+    <string name="enter_series_name">Enter series name</string>
+    <string name="author_value">Author: %1$s</string>
+    <string name="books_read_count">(%1$d/%2$d)</string>
+    <string name="next_upcoming_release">Next upcoming book released on %1$s</string>
+    <string name="next_estimated_release">Next Upcoming book estimated to release on %1$s</string>
+    <string name="upcoming_books_header">UPCOMING BOOKS</string>
+    <string name="estimated_release_dates_header">ESTIMATED BOOK RELEASE DATES</string>
+
+    <!-- Todo -->
+    <string name="repeat_value">Repeat: %1$s</string>
+
+    <!-- Expenses: sections -->
+    <string name="income_header">Income:</string>
+    <string name="bills_header">Bills:</string>
+    <string name="debts_header">Debts:</string>
+    <string name="budget_header">Budget:</string>
+    <string name="priority_header">Priority:</string>
+    <string name="payoff_header">Payoff:</string>
+
+    <!-- Expenses: list rows. %1$s is "Income" or "Charge". -->
+    <string name="expense_type_income">Income</string>
+    <string name="expense_type_charge">Charge</string>
+    <string name="expense_end_date">End date: %1$s</string>
+    <string name="expense_amount">%1$s amount: $%2$.2f</string>
+    <string name="expense_minimum_and_budgeted">%1$s minimum amount: $%2$.2f    %1$s budgeted amount: $%3$.2f</string>
+    <string name="expense_principle_and_interest">Principle: $%1$.2f    InterestRate: %2$.2f%%</string>
+    <string name="expense_credit_limit">Credit Limit: $%1$.2f</string>
+    <string name="expense_frequency">%1$s frequency: %2$s</string>
+    <string name="expense_date">%1$s date: %2$s</string>
+    <string name="expense_day">%1$s day: %2$s</string>
+    <string name="expense_day_every_other">%1$s day: Every other %2$s</string>
+    <string name="expense_frequency_and_date">%1$s    %2$s</string>
+
+    <!-- Expenses: add/edit form. %1$s is "Income source" or "Charge". -->
+    <string name="expense_kind_income_source">Income source</string>
+    <string name="expense_kind_charge">Charge</string>
+    <string name="hint_expense_name">%1$s name (Required)</string>
+    <string name="hint_expense_company">%1$s company (Required)</string>
+    <string name="hint_start_date">Select start date (Required)</string>
+    <string name="hint_end_date">Select end date (optional)</string>
+    <string name="hint_budgeted_payment">Budgeted Payment amount (optional)</string>
+    <string name="hint_principle">Principle amount (Required)</string>
+    <string name="hint_interest_rate">Interest rate amount (Required)</string>
+    <string name="hint_credit_limit">Credit limit amount (optional)</string>
+    <string name="hint_takehome_paycheck">Takehome Paycheck amount (Required)</string>
+    <string name="hint_charge_amount">Charge Amount (Required)</string>
+    <string name="hint_minimum_payment">Minimum Payment amount (Required)</string>
+
+    <!-- Expenses: form errors -->
+    <string name="error_needs_name">%1$s must have a name.</string>
+    <string name="error_needs_company">%1$s must have a company name.</string>
+    <string name="error_needs_start_date">%1$s must have a start date.</string>
+    <string name="error_invalid_end_date">Invalid end date (you should never see this).</string>
+    <string name="error_needs_frequency">Frequency option must be selected</string>
+    <string name="error_minimum_payment">Minimum payment must have a value of 0 or more.</string>
+    <string name="error_amount">%1$s amount must have a value of 0 or more.</string>
+    <string name="error_budgeted_payment">Budgeted payments must have a value of 0 or more.</string>
+    <string name="error_principle">Principle amount must have a value of 0 or more.</string>
+    <string name="error_interest_rate">Interest rate must have a value between 0 and 100</string>
+    <string name="error_credit_limit">Credit card limit must have a value of 0 or more.</string>
+
+    <!-- Loading problems -->
+    <string name="no_name">(no name)</string>
+    <string name="unreadable_list_bullet">\n• %1$s</string>
+    <string name="load_problem_unreadable_lists">%1$d list(s) couldn\'t be loaded and were set aside, unchanged, so they aren\'t lost:%2$s\n\nThe rest of your lists loaded normally.</string>
+    <string name="load_problem_settings_reset">Your settings couldn\'t be loaded and were reset. Your lists are fine.</string>
+    <string name="load_problem_lists_unreadable">Your saved lists couldn\'t be read, so the app started empty. The old file was kept.</string>
+    <string name="load_problem_title">Couldn\'t load everything</string>
+    <string name="load_problem_message">%1$s\n\nIf you exported a backup, you can restore it now.</string>
+
+    <!-- Backup and restore -->
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_save_failed">Couldn\'t save the backup</string>
+    <string name="backup_cant_restore">Can\'t restore</string>
+    <string name="backup_open_failed">Couldn\'t open that file</string>
+    <string name="backup_unknown_date">an unknown date</string>
+    <string name="backup_restore_title">Restore backup?</string>
+    <string name="backup_restore_message">This replaces all your lists with the %1$d list(s) in the backup from %2$s.\n\nYour current lists are saved first to %3$s.</string>
+    <string name="backup_restore_stopped">Restore stopped</string>
+    <string name="backup_restore_stopped_message">Couldn\'t save a copy of your current lists first, so nothing was changed.</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="backup_error_not_a_backup">This file isn\'t a Lists backup.</string>
+    <string name="backup_error_too_new">This backup was made by a newer version of the app. Update the app to restore it.</string>
+    <string name="backup_error_damaged">The backup file is damaged and couldn\'t be read.</string>
+    <string name="backup_error_no_lists">The backup doesn\'t contain any lists.</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.Monsoon.lists.Lists;
 
+import android.content.Context;
+
+import com.Monsoon.lists.R;
 import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.ListItems.BaseListItem;
 import com.Monsoon.lists.ListItems.BookItem;
@@ -23,16 +26,18 @@ public class BookSeriesList extends baseList {
         listType_ = Constants.BOOK_SERIES;
     }
 
-    public BookList getAllUpcomingBooks(){
+    public BookList getAllUpcomingBooks(Context context){
         BookList upcomingBooks = new BookList();
         for (BaseListItem item : items_){
             if (item instanceof BookSeriesItem){
                 for (BaseListItem book : ((BookSeriesItem) item).getUpcomingBooks().getList()){
                     if (book instanceof BookItem){
-                        StringBuilder sb = new StringBuilder(((BookItem) book).getSeriesTitle());
-                        sb.append(" book ").append(((BookSeriesItem) item).getBookList().getList().size() + ((BookItem) book).getPosition() + 1);
-                        if (!book.getContents().isBlank()) sb.append(": ").append(book.getContents());
-                        BookItem newBook = new BookItem(sb.toString(), ((BookSeriesItem) item).getTags());
+                        String seriesTitle = ((BookItem) book).getSeriesTitle();
+                        int bookNumber = ((BookSeriesItem) item).getBookList().getList().size() + ((BookItem) book).getPosition() + 1;
+                        String bookName = book.getContents().isBlank()
+                                ? context.getString(R.string.series_book_name, seriesTitle, bookNumber)
+                                : context.getString(R.string.series_book_name_with_title, seriesTitle, bookNumber, book.getContents());
+                        BookItem newBook = new BookItem(bookName, ((BookSeriesItem) item).getTags());
                         newBook.setReleaseDate(((BookItem) book).getReleaseDate());
                         upcomingBooks.addItem(newBook);
                     }
@@ -51,14 +56,14 @@ public class BookSeriesList extends baseList {
         return upcomingBooks;
     }
 
-    public BookList getAllEstimatedUpcomingBooks(){
+    public BookList getAllEstimatedUpcomingBooks(Context context){
         BookList upcomingBooks = new BookList();
         for (BaseListItem item : items_){
             if (item instanceof BookSeriesItem){
                 if (!((BookSeriesItem) item).hasUpcomingBook() && ((BookSeriesItem) item).getEstimatedNewReleaseDate() != null){
-                    StringBuilder sb = new StringBuilder(item.getContents());
-                    sb.append(" book ").append(((BookSeriesItem) item).getBookList().getList().size() + 1);
-                    BookItem newRelease = new BookItem(sb.toString(), ((BookSeriesItem) item).getTags());
+                    String bookName = context.getString(R.string.series_book_name, item.getContents(),
+                            ((BookSeriesItem) item).getBookList().getList().size() + 1);
+                    BookItem newRelease = new BookItem(bookName, ((BookSeriesItem) item).getTags());
                     newRelease.setUpcoming(true);
                     newRelease.setReleaseDate(((BookSeriesItem) item).getEstimatedNewReleaseDate());
                     upcomingBooks.addItem(newRelease);

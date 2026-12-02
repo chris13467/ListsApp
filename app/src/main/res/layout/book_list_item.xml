@@ -46,7 +46,7 @@
                 android:id="@+id/lock_icon"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:contentDescription="lock icon"
+                android:contentDescription="@string/lock_icon_description"
                 android:src="@drawable/baseline_lock_open_24"/>
 
         </FrameLayout>

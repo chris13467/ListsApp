@@ -20,6 +20,7 @@ import com.Monsoon.lists.Lists.Expense.ExpenseList;
 import com.Monsoon.lists.R;
 import com.Monsoon.lists.enums.Frequency;
 import com.Monsoon.lists.listeners.onListItemClickedListener;
+import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.util.Util;
 
 import java.time.format.DateTimeFormatter;
@@ -68,73 +69,77 @@ public class ExpenseListAdapter extends AbstractListAdapter<ExpenseList, Expense
 
         }
 
+        private String formatString(int resId, Object... args){
+            return String.format(Locale.US, itemView.getContext().getString(resId), args);
+        }
+
         private String getChargeType(ExpenseItem item){
-            if (item.getExpenseType() == ExpenseItem.ExpenseType.Income) return "Income ";
-            else return "Charge ";
+            if (item.getExpenseType() == ExpenseItem.ExpenseType.Income)
+                return itemView.getContext().getString(R.string.expense_type_income);
+            else return itemView.getContext().getString(R.string.expense_type_charge);
         }
 
         private String getEndDateString(ExpenseItem item){
-            StringBuilder sb = new StringBuilder("End date: ");
-            sb.append(item.getEndDate().format(DateTimeFormatter.ofPattern("MM/dd/yyy")));
-            return sb.toString();
+            return formatString(R.string.expense_end_date, Util.getDateString(item.getEndDate()));
         }
 
         private String getPaymentInfoString(ExpenseItem item){
-            StringBuilder sb = new StringBuilder(getChargeType(item));
             ChargeHistoryItem currentChargeInfo = item.getCurrentChargeInfo();
             if (currentChargeInfo.getCurrentMinimumChargeAmount() == currentChargeInfo.getCurrentBudgetedAmount()){
-                sb.append(String.format(Locale.US, "amount: $%.2f", currentChargeInfo.getCurrentBudgetedAmount()));
+                return formatString(R.string.expense_amount, getChargeType(item),
+                        currentChargeInfo.getCurrentBudgetedAmount());
             } else {
-                sb.append(String.format(Locale.US,"minimum amount: $%.2f    %sbudgeted amount: $%.2f",
-                                currentChargeInfo.getCurrentMinimumChargeAmount(), getChargeType(item)
-                        ,currentChargeInfo.getCurrentBudgetedAmount()));
+                return formatString(R.string.expense_minimum_and_budgeted, getChargeType(item),
+                        currentChargeInfo.getCurrentMinimumChargeAmount(),
+                        currentChargeInfo.getCurrentBudgetedAmount());
             }
-            return sb.toString();
         }
 
         private String getPrincipleString(DebtItem item){
-            return String.format(Locale.US,"Principle: $%.2f    InterestRate: %.2f%%",
+            return formatString(R.string.expense_principle_and_interest,
                     item.getPrinciple(), item.getInterestRate());
         }
 
         private String getCreditLimitString(CreditItem item){
-            return String.format(Locale.US,"Credit Limit: $%.2f", item.getCreditLimit());
+            return formatString(R.string.expense_credit_limit, item.getCreditLimit());
         }
 
         private String getDateInfoString(ExpenseItem item){
             ChargeHistoryItem currentChargeInfo = item.getCurrentChargeInfo();
             Frequency frequency = currentChargeInfo.getFrequency();
-            StringBuilder sb = new StringBuilder(getChargeType(item));
-            sb.append("frequency: ");
-            sb.append(frequency.label);
-            sb.append("    ");
+            String chargeType = getChargeType(item);
+            String frequencyText = formatString(R.string.expense_frequency, chargeType,
+                    frequency.getLabel(itemView.getContext()));
+            String dateText;
             switch (frequency){
                 case ONCE:
-                    sb.append(getChargeType(item)).append(" date: ")
-                            .append(currentChargeInfo.getStartDate()
-                                    .format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
+                    dateText = formatString(R.string.expense_date, chargeType,
+                            Util.getDateString(currentChargeInfo.getStartDate()));
                     break;
                 case WEEKLY:
-                    sb.append(getChargeType(item)).append(" day: ")
-                            .append(currentChargeInfo.getStartDate().getDayOfWeek()
+                    dateText = formatString(R.string.expense_day, chargeType,
+                            currentChargeInfo.getStartDate().getDayOfWeek()
                                     .getDisplayName(TextStyle.FULL, Locale.US));
                     break;
                 case MONTHLY:
-                    sb.append(getChargeType(item)).append(" date: ")
-                            .append(Util.getOrdinal(currentChargeInfo.getStartDate().getDayOfMonth()));
+                    dateText = formatString(R.string.expense_date, chargeType,
+                            Util.getOrdinal(itemView.getContext(),
+                                    currentChargeInfo.getStartDate().getDayOfMonth()));
                     break;
                 case ANNUALLY:
-                    sb.append(getChargeType(item)).append(" date: ")
-                            .append(currentChargeInfo.getStartDate()
-                                    .format(DateTimeFormatter.ofPattern("MM/dd")));
+                    dateText = formatString(R.string.expense_date, chargeType,
+                            currentChargeInfo.getStartDate()
+                                    .format(DateTimeFormatter.ofPattern(Constants.MONTH_DAY_FORMAT)));
                     break;
                 case BI_WEEKLY:
-                    sb.append(getChargeType(item)).append(" day: Every other ")
-                            .append(currentChargeInfo.getStartDate().getDayOfWeek()
+                    dateText = formatString(R.string.expense_day_every_other, chargeType,
+                            currentChargeInfo.getStartDate().getDayOfWeek()
                                     .getDisplayName(TextStyle.FULL, Locale.US));
                     break;
+                default:
+                    return frequencyText;
             }
-            return sb.toString();
+            return formatString(R.string.expense_frequency_and_date, frequencyText, dateText);
         }
 
 
