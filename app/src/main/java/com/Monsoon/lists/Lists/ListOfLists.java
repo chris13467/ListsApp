@@ -110,6 +110,22 @@ public class ListOfLists extends baseList {
         return compatibleTypes;
     }
 
+    /**
+     * Restores the links a backup doesn't store (the shared Settings and the open list) and drops
+     * entries that couldn't be read. Called after loading from a JSON backup.
+     */
+    public void relinkAfterRestore(Settings settings){
+        this.settings = settings;
+        if (items_ == null) items_ = new ArrayList<>();
+        for (int i = items_.size() - 1; i >= 0; i--){
+            BaseListItem item = items_.get(i);
+            if (!(item instanceof ListOfListsWrapper) || ((ListOfListsWrapper) item).getList() == null){
+                items_.remove(i);
+            }
+        }
+        CurrentList = items_.isEmpty() ? new BasicList() : ((ListOfListsWrapper) items_.get(0)).getList();
+    }
+
     public static ListOfLists getListFirstOnFirstLoad(Settings settings){
         ListOfLists lists = new ListOfLists(settings);
         return lists;

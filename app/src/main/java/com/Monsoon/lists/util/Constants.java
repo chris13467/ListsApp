@@ -79,4 +79,6 @@ public class Constants {
     public static final int MENU_CHANGE_LIST_NAME = 17;
     public static final int MENU_INFO = 18;
     public static final int MENU_SETTINGS = 19;
+    public static final int MENU_EXPORT_BACKUP = 20;
+    public static final int MENU_RESTORE_BACKUP = 21;
 }
