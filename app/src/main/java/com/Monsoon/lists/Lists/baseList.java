@@ -2,12 +2,13 @@ package com.Monsoon.lists.Lists;
 
 import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.ListItems.BaseListItem;
+import com.Monsoon.lists.data.Repairable;
 
 import java.io.Serializable;
 import java.util.AbstractList;
 import java.util.Random;
 
-public abstract class baseList implements Serializable {
+public abstract class baseList implements Serializable, Repairable {
     protected long id;
     protected String listType_;
     protected String name_;
@@ -142,6 +143,22 @@ public abstract class baseList implements Serializable {
 
     public void onFirstLoad(){
         this.firstLoad = false;
+    }
+
+    /**
+     * Called after loading from the database or a backup. Fills in anything older data didn't
+     * have. Subclasses that add fields can override this (call super first).
+     */
+    @Override
+    public void afterLoad(){
+        if (name_ == null) name_ = "";
+        // Keep the type string in step with the class actually loaded. This also covers a list
+        // whose saved type was unknown and fell back to BasicList.
+        try {
+            listType_ = getClass().getDeclaredConstructor().newInstance().listType_;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {
+            if (listType_ == null) listType_ = Constants.ABSTRACT;
+        }
     }
 
 }

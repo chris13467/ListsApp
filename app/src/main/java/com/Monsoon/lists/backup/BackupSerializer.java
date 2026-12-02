@@ -1,60 +1,29 @@
 package com.Monsoon.lists.backup;
 
-import com.Monsoon.lists.ListItems.BaseListItem;
-import com.Monsoon.lists.ListItems.BookItem;
-import com.Monsoon.lists.ListItems.BookSeriesItem;
-import com.Monsoon.lists.ListItems.ExpenseItems.ChargeHistoryItem;
-import com.Monsoon.lists.ListItems.ExpenseItems.ChargeItem;
-import com.Monsoon.lists.ListItems.ExpenseItems.CreditItem;
-import com.Monsoon.lists.ListItems.ExpenseItems.DebtItem;
-import com.Monsoon.lists.ListItems.ExpenseItems.ExpenseItem;
-import com.Monsoon.lists.ListItems.ListOfListsWrapper;
-import com.Monsoon.lists.ListItems.NumberedItem;
-import com.Monsoon.lists.ListItems.TodoItem;
-import com.Monsoon.lists.Lists.BasicList;
-import com.Monsoon.lists.Lists.BookList;
-import com.Monsoon.lists.Lists.BookSeriesList;
-import com.Monsoon.lists.Lists.Expense.BudgetList;
-import com.Monsoon.lists.Lists.Expense.ExpenseList;
 import com.Monsoon.lists.Lists.ListOfLists;
-import com.Monsoon.lists.Lists.NumberedList;
-import com.Monsoon.lists.Lists.TodoList;
-import com.Monsoon.lists.Lists.baseList;
 import com.Monsoon.lists.Settings;
-import com.google.gson.ExclusionStrategy;
-import com.google.gson.FieldAttributes;
+import com.Monsoon.lists.data.DataJson;
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
-import com.google.gson.TypeAdapter;
-import com.google.gson.stream.JsonReader;
-import com.google.gson.stream.JsonToken;
-import com.google.gson.stream.JsonWriter;
 
-import java.io.IOException;
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 
 /**
  * Turns the app's data (the ListOfLists and Settings) into a JSON backup and back.
  *
  * Kept free of Android classes so it can be unit tested on the JVM.
  *
- * Format notes, so old backups stay readable as the classes change:
- *  - The top-level object carries "formatVersion". Bump FORMAT_VERSION only when the JSON shape
- *    changes in a way older code can't read, and add the upgrade step in {@link #upgrade}.
- *  - Polymorphic lists/items carry a "_type" tag from the tables in {@link #listTypes()} and
- *    {@link #itemTypes()}. Tags are fixed strings, not class names, so renaming a class doesn't
- *    break old backups. Never reuse or rename a tag; add a new one instead.
- *  - Unknown tags fall back to BasicList / BaseListItem instead of failing, so the user keeps at
- *    least the names and contents.
- *  - Fields that only point at other objects in the graph (the open list, the open book series,
- *    the shared Settings) are not written; they are re-linked after loading.
+ * Two version numbers are stored:
+ *  - "formatVersion": the shape of the backup file itself (envelope fields). Bump
+ *    FORMAT_VERSION only when that changes, and add the step in {@link #upgrade}.
+ *  - "dataVersion": the shape of each list and the settings, shared with the Room database.
+ *    Older data is brought up to date by {@link DataJson#upgradeList} before it's read.
+ * See {@link DataJson} for how list/item JSON stays readable as classes change.
  */
 public final class BackupSerializer {
 
@@ -95,10 +64,11 @@ public final class BackupSerializer {
 
     public static String toJson(ListOfLists lists, Settings settings,
                                 int appVersionCode, String appVersionName) {
-        Gson gson = gson();
+        Gson gson = DataJson.gson();
         JsonObject root = new JsonObject();
         root.addProperty("format", FORMAT_NAME);
         root.addProperty("formatVersion", FORMAT_VERSION);
+        root.addProperty("dataVersion", DataJson.DATA_VERSION);
         root.addProperty("createdAt", Instant.now().toString());
         root.addProperty("appVersionCode", appVersionCode);
         root.addProperty("appVersionName", appVersionName);
@@ -124,8 +94,13 @@ public final class BackupSerializer {
             throw new BackupFormatException("This backup was made by a newer version of the app. Update the app to restore it.");
         }
         upgrade(root, version);
+        int dataVersion = optInt(root, "dataVersion", 1);
+        if (dataVersion > DataJson.DATA_VERSION) {
+            throw new BackupFormatException("This backup was made by a newer version of the app. Update the app to restore it.");
+        }
+        upgradeData(root, dataVersion);
 
-        Gson gson = gson();
+        Gson gson = DataJson.gson();
         ListOfLists lists;
         Settings settings;
         try {
@@ -144,85 +119,28 @@ public final class BackupSerializer {
                 lists, settings);
     }
 
-    /** Upgrades an older backup's JSON in place to the current FORMAT_VERSION. Nothing to do yet. */
+    /** Runs the data upgrades on the settings and on each list inside the backup. */
+    private static void upgradeData(JsonObject root, int fromVersion) {
+        if (fromVersion == DataJson.DATA_VERSION) return;
+        JsonElement settings = root.get("settings");
+        if (settings != null && settings.isJsonObject()) {
+            DataJson.upgradeSettings(settings.getAsJsonObject(), fromVersion);
+        }
+        JsonElement lists = root.get("lists");
+        if (lists == null || !lists.isJsonObject()) return;
+        JsonElement items = lists.getAsJsonObject().get("items_");
+        if (items == null || !items.isJsonArray()) return;
+        for (JsonElement wrapper : (JsonArray) items) {
+            if (!wrapper.isJsonObject()) continue;
+            JsonElement list = wrapper.getAsJsonObject().get("list");
+            if (list != null && list.isJsonObject()) DataJson.upgradeList(list.getAsJsonObject(), fromVersion);
+        }
+    }
+
+    /** Upgrades an older backup's envelope in place to the current FORMAT_VERSION. Nothing to do yet. */
     private static void upgrade(JsonObject root, int fromVersion) {
         // Example for the future:
         // if (fromVersion < 2) { ...rename/move fields in root... }
-    }
-
-    static PolymorphicTypeAdapterFactory<baseList> listTypes() {
-        return new PolymorphicTypeAdapterFactory<>(baseList.class, BasicList.class)
-                .register("ListOfLists", ListOfLists.class)
-                .register("BasicList", BasicList.class)
-                .register("TodoList", TodoList.class)
-                .register("NumberedList", NumberedList.class)
-                .register("BookList", BookList.class)
-                .register("BookSeriesList", BookSeriesList.class)
-                .register("ExpenseList", ExpenseList.class)
-                .register("BudgetList", BudgetList.class);
-    }
-
-    static PolymorphicTypeAdapterFactory<BaseListItem> itemTypes() {
-        return new PolymorphicTypeAdapterFactory<>(BaseListItem.class, BaseListItem.class)
-                .register("BaseListItem", BaseListItem.class)
-                .register("ListOfListsWrapper", ListOfListsWrapper.class)
-                .register("TodoItem", TodoItem.class)
-                .register("NumberedItem", NumberedItem.class)
-                .register("BookItem", BookItem.class)
-                .register("BookSeriesItem", BookSeriesItem.class)
-                .register("ExpenseItem", ExpenseItem.class)
-                .register("DebtItem", DebtItem.class)
-                .register("CreditItem", CreditItem.class)
-                .register("ChargeItem", ChargeItem.class)
-                .register("ChargeHistoryItem", ChargeHistoryItem.class);
-    }
-
-    static Gson gson() {
-        return new GsonBuilder()
-                .registerTypeAdapterFactory(listTypes())
-                .registerTypeAdapterFactory(itemTypes())
-                .registerTypeAdapter(LocalDate.class, new LocalDateAdapter().nullSafe())
-                .setExclusionStrategies(new LinkFieldExclusion())
-                .serializeSpecialFloatingPointValues()
-                .setPrettyPrinting()
-                .create();
-    }
-
-    /** Skips fields that point at objects stored elsewhere in the graph. */
-    private static final class LinkFieldExclusion implements ExclusionStrategy {
-        @Override
-        public boolean shouldSkipField(FieldAttributes f) {
-            Class<?> owner = f.getDeclaringClass();
-            String name = f.getName();
-            if (owner == ListOfLists.class) return name.equals("CurrentList") || name.equals("settings");
-            if (owner == BookSeriesList.class) return name.equals("currentItem");
-            if (owner == baseList.class) return name.equals("currentItem_");
-            return false;
-        }
-
-        @Override
-        public boolean shouldSkipClass(Class<?> clazz) { return false; }
-    }
-
-    /** Dates as ISO strings ("2026-12-02"); an unparseable date reads as null instead of failing. */
-    private static final class LocalDateAdapter extends TypeAdapter<LocalDate> {
-        @Override
-        public void write(JsonWriter out, LocalDate value) throws IOException {
-            out.value(value.toString());
-        }
-
-        @Override
-        public LocalDate read(JsonReader in) throws IOException {
-            if (in.peek() != JsonToken.STRING) {
-                in.skipValue();
-                return null;
-            }
-            try {
-                return LocalDate.parse(in.nextString());
-            } catch (DateTimeParseException e) {
-                return null;
-            }
-        }
     }
 
     private static String optString(JsonObject o, String key) {
