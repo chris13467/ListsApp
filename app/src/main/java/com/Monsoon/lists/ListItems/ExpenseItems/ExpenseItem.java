@@ -78,7 +78,7 @@ public class ExpenseItem extends BaseListItem {
         if (index >= Charges.size()){
             return !AddNextCharge();
         }
-        return true;
+        return false;
     }
 
 
@@ -170,7 +170,7 @@ public class ExpenseItem extends BaseListItem {
         ArrayList<ChargeItem> list = new ArrayList<>();
         fillChargeLogToDate(end);
         for (ChargeItem charge : Charges){
-            if (!charge.chargeDate.isBefore(start) && !charge.chargeDate.isAfter(end)){
+            if (!charge.chargeDate.isBefore(start) && charge.chargeDate.isBefore(end)){
                 list.add(charge);
             }
         }

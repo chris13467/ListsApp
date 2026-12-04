@@ -279,6 +279,7 @@ public class ExpenseList extends baseList {
                 break;
         }
 
+        boolean movedForward = false;
         while (true){
             ChargeItem cur = item.getCharges().get(index);
             // if current charge date not after target
@@ -288,10 +289,14 @@ public class ExpenseList extends baseList {
                     return cur.getChargeDate();
                 }
                 // else move index forward and check validity
-                else if (item.checkIndexInvalid(index++)) return null;
+                movedForward = true;
+                if (item.checkIndexInvalid(++index)) return null;
             }
+            // charge is after target. If we just stepped forward past the window,
+            // no charge falls inside it, so stop instead of bouncing back and forth
+            else if (movedForward) return null;
             // else move index back and check validity
-            else if (item.checkIndexInvalid(index--)) return null;
+            else if (item.checkIndexInvalid(--index)) return null;
         }
     }
 
