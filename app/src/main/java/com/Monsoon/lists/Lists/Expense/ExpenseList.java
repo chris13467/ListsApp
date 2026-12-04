@@ -261,6 +261,7 @@ public class ExpenseList extends baseList {
         ChargeItem currentCharge = null;
         int numDaysBack = 0;
         int index = item.getCurrentChargesIndex();
+        if (index < 0 || index >= item.getCharges().size()) return null;
         switch (range){
             case DAILY:
                 numDaysBack = 1;
