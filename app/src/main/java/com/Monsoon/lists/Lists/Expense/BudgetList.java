@@ -73,7 +73,7 @@ public class BudgetList extends baseList {
     }
 
     private void calcDiff(){
-        budgetDifference = totalIncome = totalExpenses;
+        budgetDifference = totalIncome - totalExpenses;
     }
 
     private void calcNextAmount(ExpenseList expenses, Frequency displayMode, LocalDate target){

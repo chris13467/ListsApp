@@ -57,6 +57,7 @@ public class ExpenseItem extends BaseListItem {
     }
 
     public boolean AddNextCharge(){
+        if (Charges.isEmpty()) return false;
         ChargeItem lastItem = Charges.get(Charges.size() - 1);
         LocalDate nextChargeDate = Util.getNextDate(lastItem.chargeDate, getCurrentChargeInfo().getFrequency());
         ChargeHistoryItem curInfo = getChargeInfoByDate(nextChargeDate);
@@ -78,7 +79,7 @@ public class ExpenseItem extends BaseListItem {
         if (index >= Charges.size()){
             return !AddNextCharge();
         }
-        return true;
+        return false;
     }
 
 
@@ -102,6 +103,15 @@ public class ExpenseItem extends BaseListItem {
             } else break;
 
         }
+        // An item that starts after the fill date (e.g. a future start date) would
+        // otherwise have no charges at all. Always keep its first charge so the
+        // list is never empty.
+        if (Charges.isEmpty()){
+            ChargeHistoryItem firstChargeInfo = getChargeInfoByDate(getStartDate());
+            if (firstChargeInfo != null){
+                Charges.add(new ChargeItem(firstChargeInfo.getCurrentBudgetedAmount(), getStartDate()));
+            }
+        }
         findCurrentChargeIndex();
     }
 
@@ -119,8 +129,14 @@ public class ExpenseItem extends BaseListItem {
 
 
     private void findCurrentChargeIndex(){
+        if (Charges.isEmpty()){
+            currentChargesIndex = -1;
+            return;
+        }
         currentChargesIndex = 0;
-        while (Util.getNextDate(getCurrentCharge().chargeDate, getCurrentChargeInfo().getFrequency())
+        // stop at the last charge so an item that has ended doesn't run off the list
+        while (currentChargesIndex < Charges.size() - 1
+                && Util.getNextDate(getCurrentCharge().chargeDate, getCurrentChargeInfo().getFrequency())
                 .isBefore(LocalDate.now())) currentChargesIndex++;
     }
     public String getCompany() {
@@ -170,7 +186,7 @@ public class ExpenseItem extends BaseListItem {
         ArrayList<ChargeItem> list = new ArrayList<>();
         fillChargeLogToDate(end);
         for (ChargeItem charge : Charges){
-            if (!charge.chargeDate.isBefore(start) && !charge.chargeDate.isAfter(end)){
+            if (!charge.chargeDate.isBefore(start) && charge.chargeDate.isBefore(end)){
                 list.add(charge);
             }
         }
