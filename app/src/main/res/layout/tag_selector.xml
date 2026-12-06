@@ -17,15 +17,15 @@
             android:id="@+id/list_selector_list"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="24dp"/>
+            android:layout_margin="@dimen/spacing_xlarge"/>
     </ScrollView>
 
     <EditText
         android:id="@+id/add_tag_edit_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter new tag here"
-        android:layout_marginBottom="24dp"
+        android:hint="@string/enter_new_tag"
+        android:layout_marginBottom="@dimen/spacing_xlarge"
         app:layout_constraintTop_toBottomOf="@id/listSelector"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

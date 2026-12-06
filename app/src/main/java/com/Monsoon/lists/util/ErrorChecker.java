@@ -15,7 +15,7 @@ public class ErrorChecker {
     public static boolean checkValidDateInput(EditText editText, boolean optional){
         if (!checkValidStringInput(editText)) return optional;
         try{
-            LocalDate.parse(editText.getText().toString(), DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+            LocalDate.parse(editText.getText().toString(), DateTimeFormatter.ofPattern(Constants.DATE_FORMAT));
             return true;
         } catch (Exception e){
             return false;

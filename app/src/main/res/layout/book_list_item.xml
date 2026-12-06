@@ -12,12 +12,9 @@
         android:orientation="horizontal">
         <TextView
             android:id="@+id/book_number_view"
-            android:layout_width="50dp"
+            style="@style/ItemNumberText"
             android:layout_height="match_parent"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginTop="@dimen/spacing_small"
             app:layout_constraintBottom_toTopOf="@id/book_tags_text_view"
             app:layout_constraintEnd_toEndOf="@id/book_item_text"
             app:layout_constraintStart_toStartOf="parent"
@@ -25,14 +22,9 @@
 
         <TextView
             android:id="@+id/book_item_text"
-            android:layout_width="0dp"
+            style="@style/ItemTitleText"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="8dp"
-            android:textSize="8pt"
+            android:layout_marginTop="@dimen/spacing_small"
             app:layout_constraintBottom_toTopOf="@id/book_tags_text_view"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/book_number_view"
@@ -44,9 +36,9 @@
 
             <ImageView
                 android:id="@+id/lock_icon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="lock icon"
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:contentDescription="@string/lock_icon_description"
                 android:src="@drawable/baseline_lock_open_24"/>
 
         </FrameLayout>
@@ -58,7 +50,7 @@
 
     <TextView
         android:id="@+id/book_tags_text_view"
-        android:padding="8dp"
+        android:padding="@dimen/spacing_small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
@@ -68,9 +60,7 @@
 
     <View
         android:id="@+id/divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#1A646464"
+        style="@style/ListDivider"
         app:layout_constraintTop_toBottomOf="@id/book_tags_text_view"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

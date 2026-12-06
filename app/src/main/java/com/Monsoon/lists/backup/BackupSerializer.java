@@ -56,10 +56,23 @@ public final class BackupSerializer {
         }
     }
 
-    /** Thrown when a file can't be read as a backup. The message is safe to show the user. */
+    /**
+     * Thrown when a file can't be read as a backup. The message is English, for logs and tests;
+     * show the user the string resource for {@link #reason} instead.
+     */
     public static final class BackupFormatException extends Exception {
-        public BackupFormatException(String message) { super(message); }
-        public BackupFormatException(String message, Throwable cause) { super(message, cause); }
+        public enum Reason { NOT_A_BACKUP, TOO_NEW, DAMAGED, NO_LISTS }
+
+        public final Reason reason;
+
+        public BackupFormatException(Reason reason, String message) {
+            super(message);
+            this.reason = reason;
+        }
+        public BackupFormatException(Reason reason, String message, Throwable cause) {
+            super(message, cause);
+            this.reason = reason;
+        }
     }
 
     public static String toJson(ListOfLists lists, Settings settings,
@@ -81,22 +94,22 @@ public final class BackupSerializer {
         JsonObject root;
         try {
             JsonElement parsed = JsonParser.parseString(json);
-            if (!parsed.isJsonObject()) throw new BackupFormatException("This file isn't a Lists backup.");
+            if (!parsed.isJsonObject()) throw new BackupFormatException(BackupFormatException.Reason.NOT_A_BACKUP, "This file isn't a Lists backup.");
             root = parsed.getAsJsonObject();
         } catch (JsonParseException | IllegalStateException e) {
-            throw new BackupFormatException("This file isn't a Lists backup.", e);
+            throw new BackupFormatException(BackupFormatException.Reason.NOT_A_BACKUP, "This file isn't a Lists backup.", e);
         }
         if (!root.has("format") || !FORMAT_NAME.equals(optString(root, "format"))) {
-            throw new BackupFormatException("This file isn't a Lists backup.");
+            throw new BackupFormatException(BackupFormatException.Reason.NOT_A_BACKUP, "This file isn't a Lists backup.");
         }
         int version = optInt(root, "formatVersion", 0);
         if (version > FORMAT_VERSION) {
-            throw new BackupFormatException("This backup was made by a newer version of the app. Update the app to restore it.");
+            throw new BackupFormatException(BackupFormatException.Reason.TOO_NEW, "This backup was made by a newer version of the app. Update the app to restore it.");
         }
         upgrade(root, version);
         int dataVersion = optInt(root, "dataVersion", 1);
         if (dataVersion > DataJson.DATA_VERSION) {
-            throw new BackupFormatException("This backup was made by a newer version of the app. Update the app to restore it.");
+            throw new BackupFormatException(BackupFormatException.Reason.TOO_NEW, "This backup was made by a newer version of the app. Update the app to restore it.");
         }
         upgradeData(root, dataVersion);
 
@@ -108,9 +121,9 @@ public final class BackupSerializer {
                     ? gson.fromJson(root.get("settings"), Settings.class) : null;
             lists = gson.fromJson(root.get("lists"), ListOfLists.class);
         } catch (RuntimeException e) {
-            throw new BackupFormatException("The backup file is damaged and couldn't be read.", e);
+            throw new BackupFormatException(BackupFormatException.Reason.DAMAGED, "The backup file is damaged and couldn't be read.", e);
         }
-        if (lists == null) throw new BackupFormatException("The backup doesn't contain any lists.");
+        if (lists == null) throw new BackupFormatException(BackupFormatException.Reason.NO_LISTS, "The backup doesn't contain any lists.");
         if (settings == null) settings = new Settings();
         lists.relinkAfterRestore(settings);
 

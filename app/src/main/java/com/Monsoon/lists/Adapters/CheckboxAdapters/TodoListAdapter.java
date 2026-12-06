@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.Monsoon.lists.ListItems.TodoItem;
 import com.Monsoon.lists.Lists.TodoList;
 import com.Monsoon.lists.R;
+import com.Monsoon.lists.enums.Frequency;
 
 public class TodoListAdapter extends RecyclerView.Adapter<TodoListAdapter.ViewHolder> {
 
@@ -76,15 +77,9 @@ public class TodoListAdapter extends RecyclerView.Adapter<TodoListAdapter.ViewHo
             itemCheckBox.setChecked(item.isChecked());
             if (item.isChecked()) todoListView.setPaintFlags(todoListView.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             else todoListView.setPaintFlags(todoListView.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
-            StringBuilder sb = new StringBuilder();
-            sb.append("Repeat: ");
-            if (item.isRepeatable()){
-                sb.append(item.getFrequency().label);
-
-            } else {
-                sb.append(" Once");
-            }
-            repeatStatusView.setText(sb.toString());
+            Frequency repeat = item.isRepeatable() ? item.getFrequency() : Frequency.ONCE;
+            repeatStatusView.setText(itemView.getContext().getString(R.string.repeat_value,
+                    repeat.getLabel(itemView.getContext())));
 
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override

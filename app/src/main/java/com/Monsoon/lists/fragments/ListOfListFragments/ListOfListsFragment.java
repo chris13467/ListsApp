@@ -60,7 +60,8 @@ public class ListOfListsFragment extends AbstractListFragment<ListOfListsFragmen
         });
 
         binding.ListsView.setAdapter(adapter);
-        binding.ListsView.setLayoutManager(new GridLayoutManager(getContext(), Constants.NUM_COLOMNS));
+        binding.ListsView.setLayoutManager(new GridLayoutManager(getContext(),
+                getResources().getInteger(R.integer.list_grid_columns)));
     }
 
     @Override
@@ -86,7 +87,7 @@ public class ListOfListsFragment extends AbstractListFragment<ListOfListsFragmen
 
             @Override
             public void onListTypeSelected(ListType listType) {
-                list.CreateList(listType.label, listType.label);
+                list.CreateList(listType.label, getString(listType.displayName));
                 mainActivityCallback.assignIds();
                 mainActivityCallback.onMenuContextChanged(MenuState.LIST_OF_LISTS_NORMAL);
                 mainActivityCallback.OnListChange();

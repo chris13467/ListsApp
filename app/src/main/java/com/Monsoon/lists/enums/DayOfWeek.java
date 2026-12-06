@@ -1,23 +1,27 @@
 package com.Monsoon.lists.enums;
 
+import androidx.annotation.StringRes;
+
+import com.Monsoon.lists.R;
 import com.Monsoon.lists.util.Constants;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
 public enum DayOfWeek implements Serializable {
-    SUNDAY(Constants.SUNDAY_V, Constants.SUNDAY),
-    MONDAY(Constants.MONDAY_V, Constants.MONDAY),
-    TUESDAY(Constants.TUESDAY_V, Constants.TUESDAY),
-    WEDNESDAY(Constants.WEDNESDAY_V, Constants.WEDNESDAY),
-    THURSDAY(Constants.THURSDAY_V, Constants.THURSDAY),
-    FRIDAY(Constants.FRIDAY_V, Constants.FRIDAY),
-    SATURDAY(Constants.SATURDAY_V, Constants.SATURDAY);
+    SUNDAY(Constants.SUNDAY_V, R.string.day_sunday),
+    MONDAY(Constants.MONDAY_V, R.string.day_monday),
+    TUESDAY(Constants.TUESDAY_V, R.string.day_tuesday),
+    WEDNESDAY(Constants.WEDNESDAY_V, R.string.day_wednesday),
+    THURSDAY(Constants.THURSDAY_V, R.string.day_thursday),
+    FRIDAY(Constants.FRIDAY_V, R.string.day_friday),
+    SATURDAY(Constants.SATURDAY_V, R.string.day_saturday);
 
     public final int index;
-    public final String label;
+    @StringRes
+    public final int label;
 
-    private DayOfWeek(int index, String label){
+    private DayOfWeek(int index, @StringRes int label){
         this.label = label;
         this.index = index;
     }

@@ -14,17 +14,15 @@
         <!-- This is going to be the Item add section-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/expense_item_add"
+            style="@style/AddItemPane"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/expense_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone">
+            app:layout_constraintBottom_toTopOf="@id/expense_list_view">
 
             <TextView
                 android:id="@+id/error_info_block"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="24dp"
+                android:layout_margin="@dimen/spacing_xlarge"
                 android:background="@color/transparent_gray"
                 android:textColor="@color/red"
                 android:visibility="gone"
@@ -35,13 +33,7 @@
 
             <EditText
                 android:id="@+id/expense_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="text"
+                style="@style/FormField.Stacked"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/error_info_block"
@@ -49,13 +41,7 @@
 
             <EditText
                 android:id="@+id/expense_company"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="text"
+                style="@style/FormField.Stacked"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/expense_name"
@@ -63,16 +49,8 @@
 
             <EditText
                 android:id="@+id/start_date_picker"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="date"
-                android:focusable="false"
-                android:clickable="true"
-                android:hint="Select start date (Requried)"
+                style="@style/FormField.Stacked.Date"
+                android:hint="@string/hint_start_date"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/expense_company"
@@ -80,16 +58,8 @@
 
             <EditText
                 android:id="@+id/end_date_picker"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="date"
-                android:focusable="false"
-                android:clickable="true"
-                android:hint="Select end date (optional)"
+                style="@style/FormField.Stacked.Date"
+                android:hint="@string/hint_end_date"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/start_date_picker"
@@ -100,9 +70,9 @@
                 android:id="@+id/frequency_drop_down"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginStart="@dimen/spacing_xlarge"
+                android:layout_marginEnd="@dimen/spacing_xlarge"
+                android:layout_marginTop="@dimen/spacing_xlarge"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/end_date_picker"
@@ -110,13 +80,7 @@
 
             <EditText
                 android:id="@+id/minimum_payment_amount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="numberDecimal"
+                style="@style/FormField.Stacked.Decimal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/frequency_drop_down"
@@ -124,13 +88,7 @@
 
             <EditText
                 android:id="@+id/budgeted_payment_amount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="numberDecimal"
+                style="@style/FormField.Stacked.Decimal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/minimum_payment_amount"
@@ -138,13 +96,7 @@
 
             <EditText
                 android:id="@+id/principle_amount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="numberDecimal"
+                style="@style/FormField.Stacked.Decimal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/budgeted_payment_amount"
@@ -152,13 +104,7 @@
 
             <EditText
                 android:id="@+id/interest_rate_amount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="numberDecimal"
+                style="@style/FormField.Stacked.Decimal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/principle_amount"
@@ -166,13 +112,7 @@
 
             <EditText
                 android:id="@+id/credit_card_limit_amount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="24dp"
-                android:autofillHints="NONE"
-                android:inputType="numberDecimal"
+                style="@style/FormField.Stacked.Decimal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/interest_rate_amount"
@@ -183,13 +123,11 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/expense_list_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            style="@style/ListRecyclerView"
             app:layout_constraintTop_toBottomOf="@id/expense_item_add"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:padding="16dp">
+            app:layout_constraintBottom_toBottomOf="parent">
 
         </androidx.recyclerview.widget.RecyclerView>
 

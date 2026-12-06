@@ -37,7 +37,7 @@ public class SeriesReleaseTrackerFragment extends AbstractListFragment<FragmentS
         mainActivityCallback.onMenuContextChanged(MenuState.BOOK_TRACKER);
         binding.bookListView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        SeriesTrackerAdapter uAdapter = new SeriesTrackerAdapter(list.getAllUpcomingBooks(), new onListItemClickedListener<BookItem>() {
+        SeriesTrackerAdapter uAdapter = new SeriesTrackerAdapter(list.getAllUpcomingBooks(requireContext()), new onListItemClickedListener<BookItem>() {
             @Override
             public void onItemClick(BookItem item) {
 
@@ -56,7 +56,7 @@ public class SeriesReleaseTrackerFragment extends AbstractListFragment<FragmentS
         binding.bookListView.setAdapter(uAdapter);
 
         binding.estimatedBookListView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        SeriesTrackerAdapter eAdapter = new SeriesTrackerAdapter(list.getAllEstimatedUpcomingBooks(), new onListItemClickedListener<BookItem>() {
+        SeriesTrackerAdapter eAdapter = new SeriesTrackerAdapter(list.getAllEstimatedUpcomingBooks(requireContext()), new onListItemClickedListener<BookItem>() {
             @Override
             public void onItemClick(BookItem item) {
 
