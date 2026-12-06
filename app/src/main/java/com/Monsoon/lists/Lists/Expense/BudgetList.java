@@ -10,7 +10,9 @@ import com.Monsoon.lists.enums.Frequency;
 import com.Monsoon.lists.util.Constants;
 import com.Monsoon.lists.util.Util;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.AbstractList;
 import java.util.ArrayList;
 
@@ -22,7 +24,7 @@ public class BudgetList extends baseList {
     public BudgetList(ExpenseList expenses, Frequency displayMode, LocalDate target){
         super();
         items_ = new ArrayList<>();
-        start = expenses.getRangeStartDate(target, displayMode);
+        start = getStartDate(expenses, displayMode, target);
         end = Util.getNextDate(start, displayMode);
         calculateAndAddIncome(expenses);
         calculateAndAddExpenses(expenses);
@@ -33,11 +35,19 @@ public class BudgetList extends baseList {
     public BudgetList(ExpenseList expenses, Frequency displayMode, LocalDate target, boolean calcNext){
         super();
         items_ = new ArrayList<>();
-        start = expenses.getRangeStartDate(target, displayMode);
+        start = getStartDate(expenses, displayMode, target);
         end = Util.getNextDate(start, displayMode);
         calculateAndAddIncome(expenses);
         calculateAndAddExpenses(expenses);
         calcDiff();
+    }
+
+    // Use the range start from the expense list. When there isn't one (no charge
+    // falls in the range yet), fall back to the Saturday before the target date.
+    private static LocalDate getStartDate(ExpenseList expenses, Frequency displayMode, LocalDate target){
+        LocalDate rangeStart = expenses.getRangeStartDate(target, displayMode);
+        if (rangeStart != null) return rangeStart;
+        return target.with(TemporalAdjusters.previous(DayOfWeek.SATURDAY));
     }
 
     private void calculateAndAddIncome(ExpenseList expenses){
